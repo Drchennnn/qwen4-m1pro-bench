@@ -1,0 +1,30 @@
+[
+  {
+    "id": "terminal",
+    "file": "terminal_trace.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "51ac54d0b331a831b864c616ff6053b9ce325ee6cf3788254b77c684f587035c"
+  },
+  {
+    "id": "chart",
+    "values": {
+      "A": 120,
+      "B": 180,
+      "C": 150,
+      "D": 240,
+      "E": 210
+    },
+    "file": "numeric_chart.png",
+    "width": 1400,
+    "height": 900,
+    "sha256": "a7883680aa8e921d634a1be2add875c07d870414f2c3d6e9625be98c2eb917c5"
+  },
+  {
+    "id": "wireframe",
+    "file": "web_wireframe.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "b09e22df4639376e3c52efdb3efcea789dd55f7560e0c4b722b0e03a42741633"
+  }
+]

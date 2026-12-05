@@ -1,0 +1,45 @@
+{
+  "date_local": "2026-12-05",
+  "machine": "MacBookPro18,3",
+  "chip": "Apple M1 Pro",
+  "performance_cores": 8,
+  "efficiency_cores": 2,
+  "gpu_cores": 16,
+  "metal": "Metal 4",
+  "bandwidth_gb_s_nominal": 200,
+  "memory_bytes": 34359738368,
+  "macos": "27.2",
+  "os_build": "26B123",
+  "omlx": "0.8.5",
+  "checkpoint": "mlx-community/Qwen4-35B-A3B-oQ3e-mtp",
+  "model_revision": "ef6dc3d4873ef511aa6303ee7975250b15664bff",
+  "python": "3.12.16",
+  "python_supplement": "3.11.10",
+  "wired_limit_mb": 0,
+  "model_settings": {
+    "qwen4_ple_ssd_offload": true,
+    "trust_remote_code": true,
+    "mtp_enabled": true
+  },
+  "memory_guard": {
+    "memory_guard_tier": "custom",
+    "memory_guard_custom_ceiling_gb": 23.0,
+    "prefill_memory_guard": true
+  },
+  "max_context_window": 32768,
+  "prefix_cache_enabled": true,
+  "dataset_inventory": {
+    "round1_requests": 22,
+    "round2_requests": 29,
+    "transition_attempt_diagnostic_requests": 7,
+    "supplement_control_requests": 26,
+    "layout_check_desktop": "15/15",
+    "layout_check_narrow": "14/14"
+  },
+  "post_benchmark_verification": {
+    "semantically_identical_model_settings_json": true,
+    "semantically_identical_global_settings_json": true,
+    "verified_mtp_enabled": true,
+    "verified_context_limit": 32768
+  }
+}

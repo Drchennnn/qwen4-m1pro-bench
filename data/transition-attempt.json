@@ -1,0 +1,750 @@
+{
+  "note": "First transition attempt. The admin API queued an unload. These rows are excluded from the paired A/B after the harness was corrected.",
+  "requests": [
+    {
+      "label": "mtp_on_explanation_zh",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "off"
+        },
+        "max_tokens": 900,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "body_sha256": "27a74791565193a6928ca44080b381da2d3a5be3951bb57c89c3410f10d4db2a",
+      "answer": "# asyncio 事件循环、Task 取消传播、shield 与结构化并发的关系\n\n## 事件循环：一切异步调度的心脏\n\nasyncio 的事件循环是一个运行在主线程中的调度器，它维护一个就绪队列，不断取出可执行的协程步骤（step）并驱动它们前进。每个协程被包装为 Task 后注册到循环中，循环通过 `select`/`epoll` 等 I/O 多路复用机制等待就绪事件，再回调对应的协程恢复执行。事件循环本身不关心业务逻辑，它只负责\"谁该继续跑\"这一件事。理解这一点至关重要：取消、shield、结构化并发都发生在循环之上的 Task 管理层，而非循环内部。\n\n## Task 取消传播：自上而下的级联机制\n\n当一个 Task 被调用 `cancel()` 时，事件循环会在该 Task 下一次被调度时向其抛入 `CancelledError`。如果这个 Task 内部正在 `await` 另一个子 Task 或 `gather` 聚合的多个子 Task，取消会沿着 await 链向下传播——父 Task 被取消时，它正在等待的子 Task 也会被逐一取消。这种传播是递归的：子 Task 若又 await 了孙 Task，取消同样会级联下去。取消传播的设计意图是让\"放弃整棵协程树\"变得简单，但在复杂场景下容易造成意外中断。\n\n## asyncio.shield：阻断取消传播的护盾\n\n`asyncio.shield(aw)` 的作用是将内部协程包装在一个额外的 Task 中。当外部 Task 被取消时，shield 内部的 Task 不会收到 `CancelledError`，它会在后台继续运行至完成。但外部调用者会立即收到取消异常，无法等待 shield 内的结果。这意味着 shield 保护的是\"执行\"，而非\"等待\"——如果你需要取消后仍能拿到结果，必须额外持有对内部 Task 的引用。\n\n## 结构化并发：TaskGroup 的约束与保证\n\nPython 3.11 引入的 `asyncio.TaskGroup` 实现了结构化并发模型：所有子 Task 的生命周期严格受限于 `async with TaskGroup()` 的作用域。退出作用域时，TaskGroup 保证所有子 Task 已完成或被取消。若某个子 Task 抛出异常，TaskGroup 会自动取消其余所有子 Task（即\"错误即取消\"语义）。这与 `gather` 的松散管理形成对比——gather 不会自动取消兄弟 Task，容易造成资源泄漏。\n\n## 短小示例\n\n```python\nimport asyncio\n\nasync def worker():\n    await asyncio.sleep(10)\n    return \"done\"\n\nasync def main():\n    async with asyncio.TaskGroup() as tg:\n        t1 = tg.create_task(worker())\n        t2 = tg.create_task(asyncio.shield(worker()))\n    # t1 被取消，t2 在后台继续运行但无人等待其结果\n    print(\"TaskGroup exited\")\n\nasyncio.run(main())\n```\n\n这里 `t1` 在 TaskGroup 退出时被取消；`t2` 被 shield 保护，内部 Task 继续运行，但 TaskGroup 并不等待它完成——这正是 shield 与结构化并发之间的张力所在。\n\n## 三个容易误判的边界情况\n\n**第一，shield 并不阻止 TaskGroup 退出时的取消。** TaskGroup 在退出时会对所有子 Task 调用 cancel，shield 只保护 shield 内部的那一层 Task，而 TaskGroup 持有的是 shield 外层的 Task。因此 shield 并不能让子 Task 在 TaskGroup 退出后\"幸存\"。\n\n**第二，取消传播在 `await` 同步函数时断裂。** 如果协程内部调用了阻塞的同步代码（如 `time.sleep`），`CancelledError` 无法在同步代码执行期间被投递，取消会延迟到协程回到事件循环调度时才生效。这会让开发者误以为取消\"丢失\"了。\n\n**第三，shield 内部 Task 的异常无人处理。** 当外部 Task 已被取消而 shield 内部 Task 后续抛出异常时，由于没有任何调用者 await 它，该异常会变成\"future exception was never retrieved\"警告，甚至导致资源泄漏。开发者常忽略这一点，以为 shield ",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 77,
+        "completion_tokens": 900,
+        "total_tokens": 977,
+        "input_tokens": 77,
+        "output_tokens": 900,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "time_to_first_token": 0.82,
+        "time_to_first_visible_token": 0.82,
+        "total_time": 23.81,
+        "prompt_eval_duration": 0.82,
+        "generation_duration": 22.98,
+        "prompt_tokens_per_second": 93.8,
+        "generation_tokens_per_second": 39.16
+      },
+      "status": 200,
+      "ttft_client_s": 0.83,
+      "answer_s": 0.83,
+      "before": {
+        "rss_mib": 2467.77,
+        "footprint_mib": 18892.83,
+        "free_pct": 16,
+        "swap_mib": 11711.06
+      },
+      "pressure_samples": [
+        {
+          "t": 3.01,
+          "rss_mib": 2082.28,
+          "footprint_mib": 18707.69,
+          "free_pct": 16,
+          "swap_mib": 11711.06
+        },
+        {
+          "t": 6.06,
+          "rss_mib": 2048.53,
+          "footprint_mib": 18702.97,
+          "free_pct": 16,
+          "swap_mib": 11711.06
+        },
+        {
+          "t": 9.11,
+          "rss_mib": 2104.19,
+          "footprint_mib": 18720.74,
+          "free_pct": 16,
+          "swap_mib": 11711.06
+        },
+        {
+          "t": 12.14,
+          "rss_mib": 2070.3,
+          "footprint_mib": 18730.36,
+          "free_pct": 16,
+          "swap_mib": 11711.06
+        },
+        {
+          "t": 15.21,
+          "rss_mib": 2004.67,
+          "footprint_mib": 18733.46,
+          "free_pct": 17,
+          "swap_mib": 11711.06
+        },
+        {
+          "t": 18.27,
+          "rss_mib": 1841.05,
+          "footprint_mib": 18739.72,
+          "free_pct": 17,
+          "swap_mib": 11711.06
+        },
+        {
+          "t": 21.32,
+          "rss_mib": 1796.09,
+          "footprint_mib": 18741.88,
+          "free_pct": 17,
+          "swap_mib": 11711.06
+        }
+      ],
+      "wall_s": 23.814,
+      "after": {
+        "rss_mib": 1794.58,
+        "footprint_mib": 18757.33,
+        "free_pct": 16,
+        "swap_mib": 11711.06
+      },
+      "evaluation": {
+        "mtp_log": {
+          "chat_completion_seen": true,
+          "activated": true,
+          "activation_count": 1,
+          "uids": [
+            44
+          ],
+          "primed_tokens": [
+            77
+          ],
+          "summaries": [
+            {
+              "uid": 44,
+              "tokens": 900,
+              "cycles": 521,
+              "tok_per_cycle": 1.73,
+              "accepted": 377,
+              "attempted": 521,
+              "accept_percent": 72.4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "mtp_on_python_generation",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "off"
+        },
+        "max_tokens": 900,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "body_sha256": "c4c8aa7997a4fee9641dec2e84ca0a2a97eabc27ca77e33c28c16a4cd68d90af",
+      "answer": "```python\n\"\"\"AsyncTTLCache: async cache with request coalescing, TTL, and robust cancellation semantics.\"\"\"\n\nfrom __future__ import annotations\n\nimport asyncio\nimport time\nfrom typing import Any, Callable, Coroutine, Dict, Hashable, Optional, Tuple\n\nimport types\n\n\nclass AsyncTTLCache:\n    \"\"\"\n    Async TTL cache with the following guarantees:\n    - Concurrent loads for the same key are coalesced into a single loader call.\n    - Waiters cancelling does NOT cancel the shared loading task.\n    - Successful values are cached with a TTL based on monotonic clock.\n    - Exceptions and loader-task cancellation are NOT cached.\n    - Old task callbacks cannot delete newer tasks (generation guard).\n    - Provides invalidate(key) and clear().\n    \"\"\"\n\n    def __init__(self, ttl: float = 60.0) -> None:\n        self._ttl: float = ttl\n        # key -> (monotonic_expiry, value)\n        self._cache: Dict[Hashable, Tuple[float, Any]] = {}\n        # key -> (generation, asyncio.Task)\n        self._inflight: Dict[Hashable, Tuple[int, asyncio.Task[Any]]] = {}\n        self._generation: int = 0\n\n    def invalidate(self, key: Hashable) -> None:\n        \"\"\"Remove a key from the cache (does not affect in-flight loads).\"\"\"\n        self._cache.pop(key, None)\n\n    def clear(self) -> None:\n        \"\"\"Remove all entries from the cache (does not affect in-flight loads).\"\"\"\n        self._cache.clear()\n\n    async def get(\n        self,\n        key: Hashable,\n        loader: Callable[[], Coroutine[Any, Any, Any]],\n    ) -> Any:\n        \"\"\"\n        Return cached value if not expired, otherwise call loader().\n        Concurrent calls for the same key share a single loader invocation.\n        \"\"\"\n        # --- Check cache ---\n        now = time.monotonic()\n        if key in self._cache:\n            expiry, value = self._cache[key]\n            if now < expiry:\n                return value\n            else:\n                del self._cache[key]\n\n        # --- Check in-flight ---\n        if key in self._inflight:\n            _gen, task = self._inflight[key]\n            # We are a waiter; just await the existing task.\n            # If this coroutine is cancelled, the task continues.\n            return await asyncio.shield(task)\n\n        # --- Start a new load ---\n        self._generation += 1\n        gen = self._generation\n        task: asyncio.Task[Any] = asyncio.ensure_future(loader())\n        self._inflight[key] = (gen, task)\n\n        try:\n            result = await task\n        except asyncio.CancelledError:\n            # The loader task itself was cancelled (not just a waiter).\n            # Do NOT cache. Clean up if still current.\n            self._cleanup_if_current(key, gen)\n            raise\n        except Exception:\n            # Loader raised an exception. Do NOT cache.\n            self._cleanup_if_current(key, gen)\n            raise\n        else:\n            # Success: cache the value.\n            self._cache[key] = (time.monotonic() + self._ttl, result)\n            self._cleanup_if_current(key, gen)\n            return result\n\n    def _cleanup_if_current(self, key: Hashable, gen: int) -> None:\n        \"\"\"Remove in-flight entry only if it still belongs to this generation.\"\"\"\n        if key in self._inflight:\n            stored_gen, _ = self._inflight[key]\n            if stored_gen == gen:\n                del self._inflight[key]\n\n\n# ─── Self-test ────────────────────────────────────────────────────────────────\n\nasync def _main() -> None:\n    \"\"\"Comprehensive self-test covering all required behaviors.\"\"\"\n\n    # ── Test 1: Basic caching with TTL ────────────────────────────────────────\n    cache = AsyncTTLCache(ttl=0.3)\n    call_count: int = 0\n\n   ",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 114,
+        "completion_tokens": 900,
+        "total_tokens": 1014,
+        "input_tokens": 114,
+        "output_tokens": 900,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "time_to_first_token": 1.33,
+        "time_to_first_visible_token": 1.34,
+        "total_time": 21.22,
+        "prompt_eval_duration": 1.33,
+        "generation_duration": 19.88,
+        "prompt_tokens_per_second": 85.46,
+        "generation_tokens_per_second": 45.26
+      },
+      "status": 200,
+      "ttft_client_s": 1.357,
+      "answer_s": 1.357,
+      "before": {
+        "rss_mib": 1793.09,
+        "footprint_mib": 18756.86,
+        "free_pct": 16,
+        "swap_mib": 11711.06
+      },
+      "pressure_samples": [
+        {
+          "t": 3.01,
+          "rss_mib": 1706.41,
+          "footprint_mib": 18685.33,
+          "free_pct": 16,
+          "swap_mib": 11703.06
+        },
+        {
+          "t": 6.05,
+          "rss_mib": 1662.05,
+          "footprint_mib": 18695.46,
+          "free_pct": 16,
+          "swap_mib": 11703.06
+        },
+        {
+          "t": 9.1,
+          "rss_mib": 1672.22,
+          "footprint_mib": 18705.1,
+          "free_pct": 17,
+          "swap_mib": 11703.06
+        },
+        {
+          "t": 12.15,
+          "rss_mib": 1720.7,
+          "footprint_mib": 18739.52,
+          "free_pct": 16,
+          "swap_mib": 11703.06
+        },
+        {
+          "t": 15.2,
+          "rss_mib": 1768.09,
+          "footprint_mib": 18741.21,
+          "free_pct": 17,
+          "swap_mib": 11703.06
+        },
+        {
+          "t": 18.25,
+          "rss_mib": 1744.83,
+          "footprint_mib": 18795.53,
+          "free_pct": 16,
+          "swap_mib": 11703.06
+        }
+      ],
+      "wall_s": 21.24,
+      "after": {
+        "rss_mib": 1819.72,
+        "footprint_mib": 18678.57,
+        "free_pct": 16,
+        "swap_mib": 11703.06
+      },
+      "evaluation": {
+        "mtp_log": {
+          "chat_completion_seen": true,
+          "activated": true,
+          "activation_count": 1,
+          "uids": [
+            45
+          ],
+          "primed_tokens": [
+            114
+          ],
+          "summaries": [
+            {
+              "uid": 45,
+              "tokens": 900,
+              "cycles": 466,
+              "tok_per_cycle": 1.93,
+              "accepted": 422,
+              "attempted": 476,
+              "accept_percent": 88.7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "mtp_on_context_8k",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "off"
+        },
+        "max_tokens": 900,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "body_sha256": "5838aeb18d7a86bf9416a49f76e40c42b9db2c133e7e12e09c6c6711d6c86740",
+      "answer": "{\"HEAD\":\"H8000-9D887DC9\",\"MIDDLE\":\"M8000-87201C39\",\"TAIL\":\"T8000-DD484D72\"}\n\n1. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n2. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n3. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n4. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n5. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n6. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n7. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n8. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n9. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n10. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n11. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n12. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 8143,
+        "completion_tokens": 581,
+        "total_tokens": 8724,
+        "input_tokens": 8143,
+        "output_tokens": 581,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "time_to_first_token": 32.97,
+        "time_to_first_visible_token": 32.97,
+        "total_time": 46.31,
+        "prompt_eval_duration": 32.97,
+        "generation_duration": 13.35,
+        "prompt_tokens_per_second": 247.01,
+        "generation_tokens_per_second": 43.53
+      },
+      "status": 200,
+      "ttft_client_s": 32.984,
+      "answer_s": 32.984,
+      "before": {
+        "rss_mib": 1819.23,
+        "footprint_mib": 18678.55,
+        "free_pct": 16,
+        "swap_mib": 11703.06
+      },
+      "pressure_samples": [
+        {
+          "t": 3.01,
+          "rss_mib": 2397.94,
+          "footprint_mib": 19438.5,
+          "free_pct": 16,
+          "swap_mib": 11703.06
+        },
+        {
+          "t": 6.07,
+          "rss_mib": 2349.64,
+          "footprint_mib": 19590.71,
+          "free_pct": 15,
+          "swap_mib": 11703.06
+        },
+        {
+          "t": 9.12,
+          "rss_mib": 2314.05,
+          "footprint_mib": 19852.11,
+          "free_pct": 13,
+          "swap_mib": 11703.06
+        },
+        {
+          "t": 12.18,
+          "rss_mib": 1954.38,
+          "footprint_mib": 19853.27,
+          "free_pct": 14,
+          "swap_mib": 11703.06
+        },
+        {
+          "t": 15.22,
+          "rss_mib": 1860.42,
+          "footprint_mib": 19854.36,
+          "free_pct": 14,
+          "swap_mib": 11703.06
+        },
+        {
+          "t": 18.27,
+          "rss_mib": 1740.47,
+          "footprint_mib": 19868.44,
+          "free_pct": 14,
+          "swap_mib": 11679.06
+        },
+        {
+          "t": 21.33,
+          "rss_mib": 1855.88,
+          "footprint_mib": 19868.05,
+          "free_pct": 14,
+          "swap_mib": 11655.06
+        },
+        {
+          "t": 24.38,
+          "rss_mib": 1827.84,
+          "footprint_mib": 19867.46,
+          "free_pct": 13,
+          "swap_mib": 11655.06
+        },
+        {
+          "t": 27.44,
+          "rss_mib": 1705.58,
+          "footprint_mib": 19850.82,
+          "free_pct": 14,
+          "swap_mib": 11647.06
+        },
+        {
+          "t": 30.5,
+          "rss_mib": 1705.44,
+          "footprint_mib": 19849.91,
+          "free_pct": 14,
+          "swap_mib": 11647.06
+        },
+        {
+          "t": 33.55,
+          "rss_mib": 1494.73,
+          "footprint_mib": 18765.74,
+          "free_pct": 14,
+          "swap_mib": 11647.06
+        },
+        {
+          "t": 36.59,
+          "rss_mib": 1579.59,
+          "footprint_mib": 18953.96,
+          "free_pct": 15,
+          "swap_mib": 11631.06
+        },
+        {
+          "t": 39.65,
+          "rss_mib": 1576.2,
+          "footprint_mib": 18963.69,
+          "free_pct": 15,
+          "swap_mib": 11615.06
+        },
+        {
+          "t": 42.69,
+          "rss_mib": 1512.53,
+          "footprint_mib": 18790.58,
+          "free_pct": 16,
+          "swap_mib": 11615.06
+        },
+        {
+          "t": 45.73,
+          "rss_mib": 1480.09,
+          "footprint_mib": 18911.91,
+          "free_pct": 15,
+          "swap_mib": 11615.06
+        }
+      ],
+      "wall_s": 46.335,
+      "after": {
+        "rss_mib": 1542.55,
+        "footprint_mib": 19177.68,
+        "free_pct": 13,
+        "swap_mib": 11599.06
+      },
+      "evaluation": {
+        "mtp_log": {
+          "chat_completion_seen": true,
+          "activated": true,
+          "activation_count": 1,
+          "uids": [
+            46
+          ],
+          "primed_tokens": [
+            8143
+          ],
+          "summaries": [
+            {
+              "uid": 46,
+              "tokens": 582,
+              "cycles": 156,
+              "tok_per_cycle": 3.73,
+              "accepted": 114,
+              "attempted": 123,
+              "accept_percent": 92.7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "mtp_off_explanation_zh",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "off"
+        },
+        "max_tokens": 900,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "body_sha256": "27a74791565193a6928ca44080b381da2d3a5be3951bb57c89c3410f10d4db2a",
+      "answer": "",
+      "finish": null,
+      "usage": {},
+      "status": 409,
+      "ttft_client_s": null,
+      "answer_s": null,
+      "before": {
+        "rss_mib": 1421.39,
+        "footprint_mib": 19118.13,
+        "free_pct": 13,
+        "swap_mib": 11591.06
+      },
+      "pressure_samples": [],
+      "error": "HTTP 409",
+      "error_category": "unspecified",
+      "wall_s": 0.01,
+      "after": {
+        "rss_mib": 1415.67,
+        "footprint_mib": 19118.0,
+        "free_pct": 13,
+        "swap_mib": 11591.06
+      },
+      "evaluation": {
+        "mtp_log": {
+          "chat_completion_seen": false,
+          "activated": false,
+          "activation_count": 0,
+          "uids": [],
+          "primed_tokens": [],
+          "summaries": []
+        }
+      }
+    },
+    {
+      "label": "mtp_off_python_generation",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "off"
+        },
+        "max_tokens": 900,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "body_sha256": "c4c8aa7997a4fee9641dec2e84ca0a2a97eabc27ca77e33c28c16a4cd68d90af",
+      "answer": "",
+      "finish": null,
+      "usage": {},
+      "status": 409,
+      "ttft_client_s": null,
+      "answer_s": null,
+      "before": {
+        "rss_mib": 1400.12,
+        "footprint_mib": 19118.0,
+        "free_pct": 13,
+        "swap_mib": 11591.06
+      },
+      "pressure_samples": [],
+      "error": "HTTP 409",
+      "error_category": "unspecified",
+      "wall_s": 0.004,
+      "after": {
+        "rss_mib": 1400.12,
+        "footprint_mib": 19118.0,
+        "free_pct": 13,
+        "swap_mib": 11591.06
+      },
+      "evaluation": {
+        "mtp_log": {
+          "chat_completion_seen": false,
+          "activated": false,
+          "activation_count": 0,
+          "uids": [],
+          "primed_tokens": [],
+          "summaries": []
+        }
+      }
+    },
+    {
+      "label": "mtp_off_context_8k",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "off"
+        },
+        "max_tokens": 900,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "body_sha256": "5838aeb18d7a86bf9416a49f76e40c42b9db2c133e7e12e09c6c6711d6c86740",
+      "answer": "{\"HEAD\":\"H8000-9D887DC9\",\"MIDDLE\":\"M8000-87201C39\",\"TAIL\":\"T8000-DD484D72\"}\n\n1. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n2. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n3. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n4. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n5. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n6. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n7. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n8. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n9. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n10. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n11. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n12. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 8143,
+        "completion_tokens": 581,
+        "total_tokens": 8724,
+        "input_tokens": 8143,
+        "output_tokens": 581,
+        "prompt_tokens_details": {
+          "cached_tokens": 6144
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "model_load_duration": 8.26,
+        "time_to_first_token": 8.73,
+        "time_to_first_visible_token": 8.73,
+        "total_time": 25.15,
+        "prompt_eval_duration": 8.73,
+        "generation_duration": 16.43,
+        "prompt_tokens_per_second": 229.11,
+        "generation_tokens_per_second": 35.37
+      },
+      "status": 200,
+      "ttft_client_s": 17.667,
+      "answer_s": 17.667,
+      "before": {
+        "rss_mib": 1221.02,
+        "footprint_mib": 18107.5,
+        "free_pct": 17,
+        "swap_mib": 11583.06
+      },
+      "pressure_samples": [
+        {
+          "t": 3.01,
+          "rss_mib": 2284.56,
+          "footprint_mib": 2504.75,
+          "free_pct": 68,
+          "swap_mib": 9829.0
+        },
+        {
+          "t": 6.04,
+          "rss_mib": 13032.25,
+          "footprint_mib": 13067.37,
+          "free_pct": 37,
+          "swap_mib": 9829.0
+        },
+        {
+          "t": 9.16,
+          "rss_mib": 7634.5,
+          "footprint_mib": 17730.48,
+          "free_pct": 19,
+          "swap_mib": 9829.0
+        },
+        {
+          "t": 12.25,
+          "rss_mib": 8083.52,
+          "footprint_mib": 19012.8,
+          "free_pct": 16,
+          "swap_mib": 9829.0
+        },
+        {
+          "t": 15.29,
+          "rss_mib": 8092.64,
+          "footprint_mib": 19024.63,
+          "free_pct": 17,
+          "swap_mib": 9829.0
+        },
+        {
+          "t": 18.33,
+          "rss_mib": 8124.67,
+          "footprint_mib": 17818.57,
+          "free_pct": 19,
+          "swap_mib": 9829.0
+        },
+        {
+          "t": 21.39,
+          "rss_mib": 8190.7,
+          "footprint_mib": 17877.16,
+          "free_pct": 19,
+          "swap_mib": 9829.0
+        },
+        {
+          "t": 24.43,
+          "rss_mib": 8195.52,
+          "footprint_mib": 17883.67,
+          "free_pct": 19,
+          "swap_mib": 9829.0
+        },
+        {
+          "t": 27.48,
+          "rss_mib": 8198.77,
+          "footprint_mib": 17889.71,
+          "free_pct": 18,
+          "swap_mib": 9829.0
+        },
+        {
+          "t": 30.52,
+          "rss_mib": 8203.06,
+          "footprint_mib": 17897.67,
+          "free_pct": 19,
+          "swap_mib": 9829.0
+        },
+        {
+          "t": 33.57,
+          "rss_mib": 8184.27,
+          "footprint_mib": 17856.85,
+          "free_pct": 19,
+          "swap_mib": 9829.0
+        }
+      ],
+      "wall_s": 34.093,
+      "after": {
+        "rss_mib": 8196.55,
+        "footprint_mib": 18061.47,
+        "free_pct": 19,
+        "swap_mib": 9829.0
+      },
+      "evaluation": {
+        "mtp_log": {
+          "chat_completion_seen": true,
+          "activated": false,
+          "activation_count": 0,
+          "uids": [],
+          "primed_tokens": [],
+          "summaries": []
+        }
+      }
+    },
+    {
+      "label": "mtp_restored_verification",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "off"
+        },
+        "max_tokens": 64,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "body_sha256": "8d311e7dd6b45bcdc5aabf8bc89ec1ceadb6d25a10e2ddfc097badf4794080f5",
+      "answer": "",
+      "finish": null,
+      "usage": {},
+      "status": 409,
+      "ttft_client_s": null,
+      "answer_s": null,
+      "before": {
+        "rss_mib": 8197.84,
+        "footprint_mib": 18061.3,
+        "free_pct": 19,
+        "swap_mib": 9829.0
+      },
+      "pressure_samples": [],
+      "error": "HTTP 409",
+      "error_category": "unspecified",
+      "wall_s": 0.005,
+      "after": {
+        "rss_mib": 8197.86,
+        "footprint_mib": 18061.3,
+        "free_pct": 19,
+        "swap_mib": 9829.0
+      },
+      "evaluation": {
+        "mtp_log": {
+          "chat_completion_seen": false,
+          "activated": false,
+          "activation_count": 0,
+          "uids": [],
+          "primed_tokens": [],
+          "summaries": []
+        },
+        "restoration": {
+          "setting_restored_true": true,
+          "http_status_200": false,
+          "response_finished": false,
+          "response_nonempty": false,
+          "target_reload": {
+            "method": "admin session: target unload, one-field PUT, target load",
+            "setting": true,
+            "unload_status": "unloading",
+            "requires_reload_after_pre_unload": true,
+            "load_status": "ok"
+          },
+          "verified": false
+        }
+      }
+    }
+  ]
+}

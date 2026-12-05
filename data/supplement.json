@@ -1,0 +1,4787 @@
+{
+  "run_id": "round2-supplement-v1",
+  "model": "Qwen4-35B-A3B-oQ3e-mtp",
+  "purpose": "Targeted control experiments addressing peer-review findings: (S1) same-budget 4096 temp=0 baseline for SingleFlight + N=3 official sampling repeats; (S2) symmetric order-balanced ABBA MTP benchmark (ON->OFF->OFF->ON) with non-repetitive 8K free-form task; (S3) Anthropic /v1/messages auto multi-tool choice and thinking block SSE probe.",
+  "total_wall_s": 1054.58,
+  "request_count": 26,
+  "mtp_transitions": [
+    {
+      "method": "admin session: target unload, one-field PUT, target load",
+      "setting": false,
+      "unload_status": "unloading",
+      "requires_reload_after_pre_unload": false,
+      "load_status": "ok"
+    },
+    {
+      "method": "admin session: target unload, one-field PUT, target load",
+      "setting": true,
+      "unload_status": "unloading",
+      "requires_reload_after_pre_unload": false,
+      "load_status": "ok"
+    }
+  ],
+  "mtp_restoration_verified": true,
+  "requests": [
+    {
+      "label": "ctrl_singleflight_low_temp0_4096",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "low"
+        },
+        "max_tokens": 4096,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "body_sha256": "893620893ba9503ac2e6ca13a281c0c5f5e6479cd5f70e9845ed6da07ca4f87c",
+      "answer": "",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 289,
+        "completion_tokens": 4096,
+        "total_tokens": 4385,
+        "input_tokens": 289,
+        "output_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4096
+        },
+        "time_to_first_token": 2.36,
+        "time_to_first_visible_token": 2.36,
+        "total_time": 102.71,
+        "prompt_eval_duration": 2.36,
+        "generation_duration": 100.35,
+        "prompt_tokens_per_second": 122.33,
+        "generation_tokens_per_second": 40.82
+      },
+      "status": 200,
+      "ttft_client_s": 2.391,
+      "answer_s": null,
+      "before": {
+        "rss_mib": 6970.62,
+        "footprint_mib": 17936.39,
+        "free_pct": 22,
+        "swap_mib": 8884.94
+      },
+      "pressure_samples": [
+        {
+          "t": 3.0,
+          "rss_mib": 7261.17,
+          "footprint_mib": 18520.6,
+          "free_pct": 13,
+          "swap_mib": 8884.94
+        },
+        {
+          "t": 6.06,
+          "rss_mib": 7381.5,
+          "footprint_mib": 18536.86,
+          "free_pct": 14,
+          "swap_mib": 8884.94
+        },
+        {
+          "t": 9.1,
+          "rss_mib": 7485.53,
+          "footprint_mib": 18567.86,
+          "free_pct": 14,
+          "swap_mib": 8884.94
+        },
+        {
+          "t": 12.15,
+          "rss_mib": 7555.12,
+          "footprint_mib": 18569.21,
+          "free_pct": 14,
+          "swap_mib": 8884.94
+        },
+        {
+          "t": 15.19,
+          "rss_mib": 7632.14,
+          "footprint_mib": 18491.03,
+          "free_pct": 14,
+          "swap_mib": 8884.94
+        },
+        {
+          "t": 18.23,
+          "rss_mib": 7689.8,
+          "footprint_mib": 18587.32,
+          "free_pct": 14,
+          "swap_mib": 8884.94
+        },
+        {
+          "t": 21.29,
+          "rss_mib": 7759.14,
+          "footprint_mib": 18651.16,
+          "free_pct": 13,
+          "swap_mib": 8884.94
+        },
+        {
+          "t": 24.35,
+          "rss_mib": 7795.38,
+          "footprint_mib": 18662.88,
+          "free_pct": 13,
+          "swap_mib": 8884.94
+        },
+        {
+          "t": 27.39,
+          "rss_mib": 7828.16,
+          "footprint_mib": 18614.36,
+          "free_pct": 14,
+          "swap_mib": 8884.94
+        },
+        {
+          "t": 30.44,
+          "rss_mib": 7881.09,
+          "footprint_mib": 18654.69,
+          "free_pct": 14,
+          "swap_mib": 8884.94
+        },
+        {
+          "t": 33.48,
+          "rss_mib": 7939.06,
+          "footprint_mib": 18697.64,
+          "free_pct": 13,
+          "swap_mib": 8884.94
+        },
+        {
+          "t": 36.52,
+          "rss_mib": 7978.17,
+          "footprint_mib": 18700.89,
+          "free_pct": 13,
+          "swap_mib": 8884.94
+        },
+        {
+          "t": 39.57,
+          "rss_mib": 7940.47,
+          "footprint_mib": 18505.72,
+          "free_pct": 14,
+          "swap_mib": 8884.94
+        },
+        {
+          "t": 42.6,
+          "rss_mib": 7979.44,
+          "footprint_mib": 18527.57,
+          "free_pct": 14,
+          "swap_mib": 8884.94
+        },
+        {
+          "t": 45.65,
+          "rss_mib": 7813.66,
+          "footprint_mib": 18606.46,
+          "free_pct": 14,
+          "swap_mib": 8884.94
+        },
+        {
+          "t": 48.69,
+          "rss_mib": 7641.36,
+          "footprint_mib": 18645.88,
+          "free_pct": 13,
+          "swap_mib": 8884.94
+        },
+        {
+          "t": 51.73,
+          "rss_mib": 7620.27,
+          "footprint_mib": 18648.08,
+          "free_pct": 13,
+          "swap_mib": 8884.94
+        },
+        {
+          "t": 54.78,
+          "rss_mib": 7566.34,
+          "footprint_mib": 18602.75,
+          "free_pct": 14,
+          "swap_mib": 8884.94
+        },
+        {
+          "t": 57.82,
+          "rss_mib": 7623.14,
+          "footprint_mib": 18617.02,
+          "free_pct": 14,
+          "swap_mib": 8884.94
+        },
+        {
+          "t": 60.86,
+          "rss_mib": 7709.12,
+          "footprint_mib": 18617.36,
+          "free_pct": 14,
+          "swap_mib": 8884.94
+        },
+        {
+          "t": 63.91,
+          "rss_mib": 7741.97,
+          "footprint_mib": 18619.33,
+          "free_pct": 14,
+          "swap_mib": 8884.94
+        },
+        {
+          "t": 66.95,
+          "rss_mib": 7796.23,
+          "footprint_mib": 18552.07,
+          "free_pct": 14,
+          "swap_mib": 8884.94
+        },
+        {
+          "t": 70.0,
+          "rss_mib": 7850.67,
+          "footprint_mib": 18556.16,
+          "free_pct": 14,
+          "swap_mib": 8884.94
+        },
+        {
+          "t": 73.03,
+          "rss_mib": 7879.64,
+          "footprint_mib": 18594.21,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 76.08,
+          "rss_mib": 7939.77,
+          "footprint_mib": 18648.44,
+          "free_pct": 13,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 79.12,
+          "rss_mib": 7966.45,
+          "footprint_mib": 18589.44,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 82.16,
+          "rss_mib": 7971.05,
+          "footprint_mib": 18614.36,
+          "free_pct": 13,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 85.21,
+          "rss_mib": 7864.72,
+          "footprint_mib": 18620.07,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 88.25,
+          "rss_mib": 7841.48,
+          "footprint_mib": 18621.63,
+          "free_pct": 15,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 91.3,
+          "rss_mib": 7869.66,
+          "footprint_mib": 18595.82,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 94.35,
+          "rss_mib": 7908.45,
+          "footprint_mib": 18622.0,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 97.4,
+          "rss_mib": 7940.05,
+          "footprint_mib": 18657.6,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 100.44,
+          "rss_mib": 7991.31,
+          "footprint_mib": 18661.55,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        }
+      ],
+      "wall_s": 102.767,
+      "after": {
+        "rss_mib": 8111.08,
+        "footprint_mib": 18815.05,
+        "free_pct": 13,
+        "swap_mib": 8876.94
+      },
+      "evaluation": {
+        "evaluation": {
+          "passed": 0,
+          "total": 0,
+          "error": "required code was not delivered",
+          "delivered_code": false,
+          "control_sampler": {
+            "temperature": 0
+          },
+          "suite": "S1a_greedy0_4096_control"
+        }
+      }
+    },
+    {
+      "label": "ctrl_singleflight_high_temp0_4096",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "high"
+        },
+        "max_tokens": 4096,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "body_sha256": "4d977922c6656f0bfafa78d45c3b091c67c8c14bf365a1097fe3de9782d71dc8",
+      "answer": "",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 289,
+        "completion_tokens": 4096,
+        "total_tokens": 4385,
+        "input_tokens": 289,
+        "output_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4096
+        },
+        "time_to_first_token": 1.98,
+        "time_to_first_visible_token": 1.98,
+        "total_time": 101.6,
+        "prompt_eval_duration": 1.98,
+        "generation_duration": 99.62,
+        "prompt_tokens_per_second": 145.88,
+        "generation_tokens_per_second": 41.12
+      },
+      "status": 200,
+      "ttft_client_s": 1.994,
+      "answer_s": null,
+      "before": {
+        "rss_mib": 8043.05,
+        "footprint_mib": 18762.02,
+        "free_pct": 13,
+        "swap_mib": 8876.94
+      },
+      "pressure_samples": [
+        {
+          "t": 3.0,
+          "rss_mib": 7839.52,
+          "footprint_mib": 18518.0,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 6.04,
+          "rss_mib": 7829.38,
+          "footprint_mib": 18538.49,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 9.08,
+          "rss_mib": 7804.89,
+          "footprint_mib": 18567.97,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 12.12,
+          "rss_mib": 7874.83,
+          "footprint_mib": 18567.77,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 15.16,
+          "rss_mib": 7919.02,
+          "footprint_mib": 18550.88,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 18.2,
+          "rss_mib": 7945.27,
+          "footprint_mib": 18705.5,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 21.24,
+          "rss_mib": 7997.83,
+          "footprint_mib": 18792.46,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 24.29,
+          "rss_mib": 8025.69,
+          "footprint_mib": 18920.93,
+          "free_pct": 13,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 27.33,
+          "rss_mib": 8094.89,
+          "footprint_mib": 18640.39,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 30.37,
+          "rss_mib": 8167.27,
+          "footprint_mib": 18646.75,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 33.41,
+          "rss_mib": 8233.05,
+          "footprint_mib": 18649.39,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 36.44,
+          "rss_mib": 8275.08,
+          "footprint_mib": 18649.75,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 39.48,
+          "rss_mib": 8292.47,
+          "footprint_mib": 18620.83,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 42.52,
+          "rss_mib": 8308.39,
+          "footprint_mib": 18631.88,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 45.57,
+          "rss_mib": 8406.22,
+          "footprint_mib": 18648.88,
+          "free_pct": 13,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 48.62,
+          "rss_mib": 8402.55,
+          "footprint_mib": 18655.36,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 51.66,
+          "rss_mib": 8406.33,
+          "footprint_mib": 18545.0,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 54.71,
+          "rss_mib": 8399.27,
+          "footprint_mib": 18611.94,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 57.74,
+          "rss_mib": 8415.88,
+          "footprint_mib": 18614.68,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 60.79,
+          "rss_mib": 8328.25,
+          "footprint_mib": 18870.3,
+          "free_pct": 12,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 63.84,
+          "rss_mib": 8330.67,
+          "footprint_mib": 18555.82,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 66.88,
+          "rss_mib": 8383.92,
+          "footprint_mib": 18562.6,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 69.92,
+          "rss_mib": 8403.23,
+          "footprint_mib": 18623.77,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 72.96,
+          "rss_mib": 8437.98,
+          "footprint_mib": 18627.58,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 76.01,
+          "rss_mib": 8357.83,
+          "footprint_mib": 18466.14,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 79.05,
+          "rss_mib": 8364.48,
+          "footprint_mib": 18508.25,
+          "free_pct": 14,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 82.1,
+          "rss_mib": 8350.77,
+          "footprint_mib": 18610.39,
+          "free_pct": 13,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 85.13,
+          "rss_mib": 8327.38,
+          "footprint_mib": 18617.32,
+          "free_pct": 13,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 88.18,
+          "rss_mib": 8302.88,
+          "footprint_mib": 18649.75,
+          "free_pct": 13,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 91.21,
+          "rss_mib": 8352.89,
+          "footprint_mib": 18534.89,
+          "free_pct": 13,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 94.26,
+          "rss_mib": 8372.64,
+          "footprint_mib": 18547.47,
+          "free_pct": 13,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 97.3,
+          "rss_mib": 8362.45,
+          "footprint_mib": 18588.03,
+          "free_pct": 13,
+          "swap_mib": 8876.94
+        },
+        {
+          "t": 100.34,
+          "rss_mib": 8297.39,
+          "footprint_mib": 18593.5,
+          "free_pct": 13,
+          "swap_mib": 8876.94
+        }
+      ],
+      "wall_s": 101.632,
+      "after": {
+        "rss_mib": 8390.89,
+        "footprint_mib": 18739.52,
+        "free_pct": 12,
+        "swap_mib": 8876.94
+      },
+      "evaluation": {
+        "evaluation": {
+          "passed": 0,
+          "total": 0,
+          "error": "required code was not delivered",
+          "delivered_code": false,
+          "control_sampler": {
+            "temperature": 0
+          },
+          "suite": "S1a_greedy0_4096_control"
+        }
+      }
+    },
+    {
+      "label": "sampling_ranges_low_rep2",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 1.0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "low"
+        },
+        "max_tokens": 4096,
+        "stream_options": {
+          "include_usage": true
+        },
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 0,
+        "repetition_penalty": 1
+      },
+      "body_sha256": "7a60b0840498a7d37f4d2f1fa6274086528fd053d15b6b214c00102e110ab1aa",
+      "answer": "",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 147,
+        "completion_tokens": 4096,
+        "total_tokens": 4243,
+        "input_tokens": 147,
+        "output_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4096
+        },
+        "time_to_first_token": 1.39,
+        "time_to_first_visible_token": 1.39,
+        "total_time": 97.06,
+        "prompt_eval_duration": 1.39,
+        "generation_duration": 95.67,
+        "prompt_tokens_per_second": 105.63,
+        "generation_tokens_per_second": 42.81
+      },
+      "status": 200,
+      "ttft_client_s": 1.4,
+      "answer_s": null,
+      "before": {
+        "rss_mib": 8360.17,
+        "footprint_mib": 18737.52,
+        "free_pct": 12,
+        "swap_mib": 8876.94
+      },
+      "pressure_samples": [
+        {
+          "t": 3.01,
+          "rss_mib": 8129.69,
+          "footprint_mib": 18687.85,
+          "free_pct": 13,
+          "swap_mib": 9202.44
+        },
+        {
+          "t": 6.06,
+          "rss_mib": 8223.22,
+          "footprint_mib": 18722.28,
+          "free_pct": 13,
+          "swap_mib": 9202.44
+        },
+        {
+          "t": 9.1,
+          "rss_mib": 8132.88,
+          "footprint_mib": 18768.63,
+          "free_pct": 13,
+          "swap_mib": 9202.44
+        },
+        {
+          "t": 12.15,
+          "rss_mib": 8175.3,
+          "footprint_mib": 18769.77,
+          "free_pct": 13,
+          "swap_mib": 9202.44
+        },
+        {
+          "t": 15.2,
+          "rss_mib": 8247.55,
+          "footprint_mib": 18731.94,
+          "free_pct": 13,
+          "swap_mib": 9202.44
+        },
+        {
+          "t": 18.24,
+          "rss_mib": 8214.97,
+          "footprint_mib": 18786.02,
+          "free_pct": 14,
+          "swap_mib": 9202.44
+        },
+        {
+          "t": 21.29,
+          "rss_mib": 8207.81,
+          "footprint_mib": 18783.5,
+          "free_pct": 13,
+          "swap_mib": 9202.44
+        },
+        {
+          "t": 24.33,
+          "rss_mib": 8196.16,
+          "footprint_mib": 18878.52,
+          "free_pct": 14,
+          "swap_mib": 9202.44
+        },
+        {
+          "t": 27.37,
+          "rss_mib": 8269.86,
+          "footprint_mib": 18716.57,
+          "free_pct": 15,
+          "swap_mib": 9202.44
+        },
+        {
+          "t": 30.42,
+          "rss_mib": 8319.39,
+          "footprint_mib": 18840.68,
+          "free_pct": 14,
+          "swap_mib": 9202.44
+        },
+        {
+          "t": 33.45,
+          "rss_mib": 8281.72,
+          "footprint_mib": 18847.33,
+          "free_pct": 14,
+          "swap_mib": 9202.44
+        },
+        {
+          "t": 36.52,
+          "rss_mib": 8181.27,
+          "footprint_mib": 18850.1,
+          "free_pct": 14,
+          "swap_mib": 9202.44
+        },
+        {
+          "t": 39.57,
+          "rss_mib": 8171.81,
+          "footprint_mib": 18893.47,
+          "free_pct": 14,
+          "swap_mib": 9202.44
+        },
+        {
+          "t": 42.61,
+          "rss_mib": 8147.11,
+          "footprint_mib": 18930.6,
+          "free_pct": 14,
+          "swap_mib": 9202.44
+        },
+        {
+          "t": 45.64,
+          "rss_mib": 8170.84,
+          "footprint_mib": 18947.43,
+          "free_pct": 14,
+          "swap_mib": 9202.44
+        },
+        {
+          "t": 48.68,
+          "rss_mib": 8204.5,
+          "footprint_mib": 18955.33,
+          "free_pct": 14,
+          "swap_mib": 9202.44
+        },
+        {
+          "t": 51.73,
+          "rss_mib": 8173.0,
+          "footprint_mib": 18775.1,
+          "free_pct": 14,
+          "swap_mib": 9202.44
+        },
+        {
+          "t": 54.77,
+          "rss_mib": 8202.17,
+          "footprint_mib": 18783.0,
+          "free_pct": 14,
+          "swap_mib": 9202.44
+        },
+        {
+          "t": 57.81,
+          "rss_mib": 8255.14,
+          "footprint_mib": 18785.88,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 60.86,
+          "rss_mib": 8260.17,
+          "footprint_mib": 18788.03,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 63.9,
+          "rss_mib": 8290.64,
+          "footprint_mib": 18739.64,
+          "free_pct": 15,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 66.94,
+          "rss_mib": 8327.8,
+          "footprint_mib": 18753.05,
+          "free_pct": 15,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 69.97,
+          "rss_mib": 8337.84,
+          "footprint_mib": 18788.91,
+          "free_pct": 15,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 73.02,
+          "rss_mib": 8313.98,
+          "footprint_mib": 18624.93,
+          "free_pct": 15,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 76.07,
+          "rss_mib": 8362.58,
+          "footprint_mib": 18700.85,
+          "free_pct": 15,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 79.11,
+          "rss_mib": 8363.48,
+          "footprint_mib": 18820.41,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 82.15,
+          "rss_mib": 8393.2,
+          "footprint_mib": 18829.0,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 85.2,
+          "rss_mib": 8430.66,
+          "footprint_mib": 18691.08,
+          "free_pct": 15,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 88.24,
+          "rss_mib": 8483.98,
+          "footprint_mib": 18763.57,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 91.28,
+          "rss_mib": 8499.41,
+          "footprint_mib": 18804.55,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 94.33,
+          "rss_mib": 8516.91,
+          "footprint_mib": 18808.28,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        }
+      ],
+      "wall_s": 97.097,
+      "after": {
+        "rss_mib": 8559.36,
+        "footprint_mib": 18990.3,
+        "free_pct": 13,
+        "swap_mib": 9194.44
+      },
+      "evaluation": {
+        "evaluation": {
+          "passed": 0,
+          "total": 0,
+          "error": "required code was not delivered",
+          "delivered_code": false,
+          "official_sampler": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0,
+            "presence_penalty": 0,
+            "repetition_penalty": 1
+          },
+          "replicate": 2,
+          "suite": "S1b_official_sampling_n3"
+        }
+      }
+    },
+    {
+      "label": "sampling_singleflight_low_rep2",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 1.0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "low"
+        },
+        "max_tokens": 4096,
+        "stream_options": {
+          "include_usage": true
+        },
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 0,
+        "repetition_penalty": 1
+      },
+      "body_sha256": "f1f16b94b7a49cf3d1e1585af635b1d71fa94c918222f3d45b5ac7bb91e99d8e",
+      "answer": "",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 289,
+        "completion_tokens": 4096,
+        "total_tokens": 4385,
+        "input_tokens": 289,
+        "output_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4096
+        },
+        "time_to_first_token": 1.86,
+        "time_to_first_visible_token": 1.86,
+        "total_time": 102.43,
+        "prompt_eval_duration": 1.86,
+        "generation_duration": 100.57,
+        "prompt_tokens_per_second": 155.36,
+        "generation_tokens_per_second": 40.73
+      },
+      "status": 200,
+      "ttft_client_s": 1.872,
+      "answer_s": null,
+      "before": {
+        "rss_mib": 8503.86,
+        "footprint_mib": 18934.46,
+        "free_pct": 13,
+        "swap_mib": 9194.44
+      },
+      "pressure_samples": [
+        {
+          "t": 3.0,
+          "rss_mib": 8315.38,
+          "footprint_mib": 18716.64,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 6.05,
+          "rss_mib": 8412.38,
+          "footprint_mib": 18733.21,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 9.08,
+          "rss_mib": 8472.73,
+          "footprint_mib": 18761.11,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 12.13,
+          "rss_mib": 8533.8,
+          "footprint_mib": 18791.6,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 15.16,
+          "rss_mib": 8562.31,
+          "footprint_mib": 18798.82,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 18.2,
+          "rss_mib": 8551.88,
+          "footprint_mib": 18881.69,
+          "free_pct": 13,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 21.24,
+          "rss_mib": 8522.88,
+          "footprint_mib": 18982.39,
+          "free_pct": 13,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 24.28,
+          "rss_mib": 8539.56,
+          "footprint_mib": 18985.82,
+          "free_pct": 13,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 27.33,
+          "rss_mib": 8580.34,
+          "footprint_mib": 18604.58,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 30.37,
+          "rss_mib": 8648.81,
+          "footprint_mib": 18722.89,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 33.42,
+          "rss_mib": 8714.28,
+          "footprint_mib": 18777.32,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 36.47,
+          "rss_mib": 8753.75,
+          "footprint_mib": 18776.99,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 39.51,
+          "rss_mib": 8728.83,
+          "footprint_mib": 18669.57,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 42.56,
+          "rss_mib": 8755.59,
+          "footprint_mib": 18843.55,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 45.6,
+          "rss_mib": 8754.55,
+          "footprint_mib": 18903.96,
+          "free_pct": 13,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 48.65,
+          "rss_mib": 8611.83,
+          "footprint_mib": 18906.11,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 51.69,
+          "rss_mib": 8468.5,
+          "footprint_mib": 18697.47,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 54.74,
+          "rss_mib": 8526.14,
+          "footprint_mib": 18706.03,
+          "free_pct": 15,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 57.77,
+          "rss_mib": 8571.47,
+          "footprint_mib": 18753.13,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 60.84,
+          "rss_mib": 8564.97,
+          "footprint_mib": 18789.47,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 63.88,
+          "rss_mib": 8568.0,
+          "footprint_mib": 18792.19,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 66.93,
+          "rss_mib": 8552.75,
+          "footprint_mib": 18781.75,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 69.97,
+          "rss_mib": 8598.58,
+          "footprint_mib": 18785.0,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 73.01,
+          "rss_mib": 8642.19,
+          "footprint_mib": 18794.75,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 76.05,
+          "rss_mib": 8636.67,
+          "footprint_mib": 18845.18,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 79.09,
+          "rss_mib": 8681.06,
+          "footprint_mib": 18775.32,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 82.13,
+          "rss_mib": 8630.42,
+          "footprint_mib": 18775.61,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 85.17,
+          "rss_mib": 8662.7,
+          "footprint_mib": 18779.58,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 88.22,
+          "rss_mib": 8671.61,
+          "footprint_mib": 18781.49,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 91.26,
+          "rss_mib": 8699.72,
+          "footprint_mib": 18702.44,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 94.31,
+          "rss_mib": 8639.61,
+          "footprint_mib": 18772.24,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 97.36,
+          "rss_mib": 8650.59,
+          "footprint_mib": 18821.94,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 100.4,
+          "rss_mib": 8672.2,
+          "footprint_mib": 18830.08,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        }
+      ],
+      "wall_s": 102.464,
+      "after": {
+        "rss_mib": 8679.69,
+        "footprint_mib": 18981.25,
+        "free_pct": 13,
+        "swap_mib": 9194.44
+      },
+      "evaluation": {
+        "evaluation": {
+          "passed": 0,
+          "total": 0,
+          "error": "required code was not delivered",
+          "delivered_code": false,
+          "official_sampler": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0,
+            "presence_penalty": 0,
+            "repetition_penalty": 1
+          },
+          "replicate": 2,
+          "suite": "S1b_official_sampling_n3"
+        }
+      }
+    },
+    {
+      "label": "sampling_ranges_low_rep3",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 1.0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "low"
+        },
+        "max_tokens": 4096,
+        "stream_options": {
+          "include_usage": true
+        },
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 0,
+        "repetition_penalty": 1
+      },
+      "body_sha256": "7a60b0840498a7d37f4d2f1fa6274086528fd053d15b6b214c00102e110ab1aa",
+      "answer": "## 一、逐个定位错误（最小反例）\n\n先把原函数记为 `f`。四个错误彼此独立，各自的最小反例如下（反例只触发这一个错误）：\n\n**错误 1：空输入崩溃**\n\n```python\nf([])      # 实际：IndexError: list index out of range\n           # 期望：[]\n```\n根因：`a = b = xs[0]` 无条件取首元素，未处理空表。\n\n**错误 2：把“重复值”当成断点**\n\n```python\nf([1, 2, 2, 3])\n# 实际：[(1, 2), (2, 2)]   (若补上收尾则为 [(1,2),(2,2),(3,3)])\n# 期望：[(1, 3)]\n```\n根因：判据写成 `x != b + 1`。重复时 `x == b`，于是 `x != b+1` 成立，误判为断裂。正确判据应是 `x > b + 1`（重复 `x == b` 与 `x == b+1` 都应继续同一段）。\n注：`[1,1,2]` 也能暴露此错，但它同时被错误 3 污染，故用 `[1,2,2,3]` 隔离。\n\n**错误 3：漏掉最后一个区间（循环后未收尾）**\n\n```python\nf([1])      # 实际：[]        期望：[(1, 1)]\nf([1, 2, 3]) # 实际：[]       期望：[(1, 3)]\n```\n根因：`out.append` 只在断裂分支里发生，循环结束时最后一段从未被写入。这个反例不含重复值，因此与错误 2 独立。\n\n**错误 4：违反 O(1) 额外空间（且依赖下标）**\n\n```python\nxs = list(range(10**7))\nf(xs)   # xs[1:] 复制出 1e7 个元素的副本，额外空间 Θ(n)，不是 O(1)\n```\n根因：`xs[1:]` 是切片复制；且 `xs[0]` 要求可索引。用迭代器即可满足单趟、O(1) 额外空间，且不修改输入。\n\n---\n\n## 二、修复后的实现\n\n```python\ndef ranges(xs):\n    \"\"\"已排序（可能含重复）的整数列表 -> 连续整数闭区间 (start, end) 列表。\n\n    单趟扫描，除输出外 O(1) 额外空间；不修改输入。\n    \"\"\"\n    it = iter(xs)                 # 不复制列表，也不依赖 len/下标\n    try:\n        a = b = next(it)          # 空表 -> StopIteration\n    except StopIteration:\n        return []\n    out = []\n    for x in it:                 # 只消费迭代器，输入保持不变\n        if x > b + 1:            # 真正的断裂；x == b（重复）与 x == b+1 都继续\n            out.append((a, b))\n            a = x\n        b = x\n    out.append((a, b))           # 收尾：最后一段\n    return out\n```\n\n三个改动一一对应三个错误：`try/except StopIteration` 修错误 1；`x > b + 1` 修错误 2；循环后 `out.append((a, b))` 修错误 3；`iter` + `for` 修错误 4。\n\n---\n\n## 三、验证\n\n```python\ncases = [\n    ([], []),\n    ([5], [(5, 5)]),\n    ([1, 2, 3], [(1, 3)]),\n    ([1, 1, 2], [(1, 2)]),\n    ([1, 2, 2, 3], [(1, 3)]),\n    ([4, 4, 4], [(4, 4)]),\n    ([-3, -2, 0, 1, 1, 2, 7], [(-3, -2), (0, 2), (7, 7)]),\n    ([1, 3, 5], [(1, 1), (3, 3), (5, 5)]),\n]\nfor xs, want in cases:\n    src = list(xs)\n    got = ranges(xs)\n    assert got == want, (xs, got, want)\n    assert xs == src          # 输入保留\nprint(\"ok\")\n```\n\n额外空间检查（无切片）：\n\n```python\nimport tracemalloc\nxs = list(range(10**7))\ntracemalloc.start()\nout = ranges(xs)\ncur, peak = tracemalloc.get_traced_memory()\ntracemalloc.stop()\n# peak 只包含 out 的 n 个元组（输出），工作变量恒定 -> 满足“除输出外 O(1)”\n```",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 147,
+        "completion_tokens": 3752,
+        "total_tokens": 3899,
+        "input_tokens": 147,
+        "output_tokens": 3752,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2614
+        },
+        "time_to_first_token": 1.14,
+        "time_to_first_visible_token": 1.14,
+        "total_time": 89.02,
+        "prompt_eval_duration": 1.14,
+        "generation_duration": 87.88,
+        "prompt_tokens_per_second": 128.72,
+        "generation_tokens_per_second": 42.7
+      },
+      "status": 200,
+      "ttft_client_s": 1.15,
+      "answer_s": 62.377,
+      "before": {
+        "rss_mib": 8618.89,
+        "footprint_mib": 18936.46,
+        "free_pct": 13,
+        "swap_mib": 9194.44
+      },
+      "pressure_samples": [
+        {
+          "t": 3.01,
+          "rss_mib": 8496.55,
+          "footprint_mib": 18717.68,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 6.05,
+          "rss_mib": 8476.31,
+          "footprint_mib": 18735.27,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 9.1,
+          "rss_mib": 8481.58,
+          "footprint_mib": 18761.19,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 12.14,
+          "rss_mib": 8529.03,
+          "footprint_mib": 18800.16,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 15.19,
+          "rss_mib": 8595.33,
+          "footprint_mib": 18694.69,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 18.23,
+          "rss_mib": 8624.14,
+          "footprint_mib": 18762.88,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 21.27,
+          "rss_mib": 8562.72,
+          "footprint_mib": 18774.19,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 24.31,
+          "rss_mib": 8563.25,
+          "footprint_mib": 18594.68,
+          "free_pct": 15,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 27.35,
+          "rss_mib": 8547.88,
+          "footprint_mib": 18870.89,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 30.38,
+          "rss_mib": 8573.64,
+          "footprint_mib": 18898.93,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 33.43,
+          "rss_mib": 8585.86,
+          "footprint_mib": 18902.57,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 36.48,
+          "rss_mib": 8204.45,
+          "footprint_mib": 18711.64,
+          "free_pct": 15,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 39.52,
+          "rss_mib": 8049.94,
+          "footprint_mib": 18821.85,
+          "free_pct": 15,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 42.56,
+          "rss_mib": 8096.59,
+          "footprint_mib": 18842.68,
+          "free_pct": 15,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 45.61,
+          "rss_mib": 8044.66,
+          "footprint_mib": 18923.13,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 48.66,
+          "rss_mib": 7988.88,
+          "footprint_mib": 18929.49,
+          "free_pct": 14,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 51.7,
+          "rss_mib": 7991.28,
+          "footprint_mib": 18785.49,
+          "free_pct": 15,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 54.74,
+          "rss_mib": 8025.3,
+          "footprint_mib": 18842.3,
+          "free_pct": 15,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 57.79,
+          "rss_mib": 8058.67,
+          "footprint_mib": 18846.89,
+          "free_pct": 15,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 60.83,
+          "rss_mib": 8047.86,
+          "footprint_mib": 18848.96,
+          "free_pct": 15,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 63.87,
+          "rss_mib": 7977.52,
+          "footprint_mib": 18798.49,
+          "free_pct": 15,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 66.91,
+          "rss_mib": 7889.8,
+          "footprint_mib": 18801.27,
+          "free_pct": 15,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 69.97,
+          "rss_mib": 7905.94,
+          "footprint_mib": 18826.5,
+          "free_pct": 15,
+          "swap_mib": 9194.44
+        },
+        {
+          "t": 73.01,
+          "rss_mib": 7948.02,
+          "footprint_mib": 18832.94,
+          "free_pct": 15,
+          "swap_mib": 9186.44
+        },
+        {
+          "t": 76.05,
+          "rss_mib": 7952.73,
+          "footprint_mib": 18744.99,
+          "free_pct": 15,
+          "swap_mib": 9186.44
+        },
+        {
+          "t": 79.09,
+          "rss_mib": 7957.86,
+          "footprint_mib": 18804.91,
+          "free_pct": 15,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 82.14,
+          "rss_mib": 7937.88,
+          "footprint_mib": 18833.6,
+          "free_pct": 14,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 85.18,
+          "rss_mib": 7943.39,
+          "footprint_mib": 18662.68,
+          "free_pct": 15,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 88.22,
+          "rss_mib": 8003.89,
+          "footprint_mib": 18746.96,
+          "free_pct": 15,
+          "swap_mib": 9178.44
+        }
+      ],
+      "wall_s": 89.052,
+      "after": {
+        "rss_mib": 8114.66,
+        "footprint_mib": 18878.1,
+        "free_pct": 14,
+        "swap_mib": 9178.44
+      },
+      "evaluation": {
+        "evaluation": {
+          "passed": 8,
+          "total": 8,
+          "checks": {
+            "case_0": true,
+            "case_1": true,
+            "case_2": true,
+            "case_3": true,
+            "case_4": true,
+            "case_5": true,
+            "list_result": true,
+            "input_preserved": true
+          },
+          "space_o1_no_input_slice": true,
+          "delivered_code": true,
+          "official_sampler": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0,
+            "presence_penalty": 0,
+            "repetition_penalty": 1
+          },
+          "replicate": 3,
+          "suite": "S1b_official_sampling_n3"
+        }
+      }
+    },
+    {
+      "label": "sampling_singleflight_low_rep3",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 1.0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "low"
+        },
+        "max_tokens": 4096,
+        "stream_options": {
+          "include_usage": true
+        },
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 0,
+        "repetition_penalty": 1
+      },
+      "body_sha256": "f1f16b94b7a49cf3d1e1585af635b1d71fa94c918222f3d45b5ac7bb91e99d8e",
+      "answer": "",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 289,
+        "completion_tokens": 4096,
+        "total_tokens": 4385,
+        "input_tokens": 289,
+        "output_tokens": 4096,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4096
+        },
+        "time_to_first_token": 1.9,
+        "time_to_first_visible_token": 1.9,
+        "total_time": 102.5,
+        "prompt_eval_duration": 1.9,
+        "generation_duration": 100.61,
+        "prompt_tokens_per_second": 152.46,
+        "generation_tokens_per_second": 40.71
+      },
+      "status": 200,
+      "ttft_client_s": 1.905,
+      "answer_s": null,
+      "before": {
+        "rss_mib": 8027.7,
+        "footprint_mib": 18831.91,
+        "free_pct": 14,
+        "swap_mib": 9178.44
+      },
+      "pressure_samples": [
+        {
+          "t": 3.0,
+          "rss_mib": 7952.53,
+          "footprint_mib": 18724.6,
+          "free_pct": 14,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 6.05,
+          "rss_mib": 8049.48,
+          "footprint_mib": 18727.63,
+          "free_pct": 14,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 9.08,
+          "rss_mib": 8108.8,
+          "footprint_mib": 18760.46,
+          "free_pct": 14,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 12.13,
+          "rss_mib": 8145.27,
+          "footprint_mib": 18689.93,
+          "free_pct": 15,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 15.18,
+          "rss_mib": 8188.11,
+          "footprint_mib": 18730.96,
+          "free_pct": 14,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 18.23,
+          "rss_mib": 8232.45,
+          "footprint_mib": 18732.68,
+          "free_pct": 14,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 21.27,
+          "rss_mib": 8287.7,
+          "footprint_mib": 18823.43,
+          "free_pct": 14,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 24.32,
+          "rss_mib": 8312.03,
+          "footprint_mib": 18716.6,
+          "free_pct": 15,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 27.36,
+          "rss_mib": 8331.69,
+          "footprint_mib": 18788.8,
+          "free_pct": 14,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 30.42,
+          "rss_mib": 8391.39,
+          "footprint_mib": 18844.88,
+          "free_pct": 14,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 33.46,
+          "rss_mib": 8425.17,
+          "footprint_mib": 18851.77,
+          "free_pct": 13,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 36.5,
+          "rss_mib": 8460.2,
+          "footprint_mib": 18771.74,
+          "free_pct": 14,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 39.55,
+          "rss_mib": 8522.73,
+          "footprint_mib": 18775.28,
+          "free_pct": 14,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 42.6,
+          "rss_mib": 8444.16,
+          "footprint_mib": 18929.69,
+          "free_pct": 13,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 45.64,
+          "rss_mib": 8473.19,
+          "footprint_mib": 18947.63,
+          "free_pct": 13,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 48.67,
+          "rss_mib": 8461.84,
+          "footprint_mib": 18769.5,
+          "free_pct": 14,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 51.72,
+          "rss_mib": 8434.5,
+          "footprint_mib": 18785.93,
+          "free_pct": 13,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 54.76,
+          "rss_mib": 8477.5,
+          "footprint_mib": 18792.36,
+          "free_pct": 14,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 57.8,
+          "rss_mib": 8524.23,
+          "footprint_mib": 18838.82,
+          "free_pct": 13,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 60.85,
+          "rss_mib": 8552.97,
+          "footprint_mib": 18724.46,
+          "free_pct": 14,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 63.89,
+          "rss_mib": 8526.16,
+          "footprint_mib": 18807.24,
+          "free_pct": 14,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 66.94,
+          "rss_mib": 8499.08,
+          "footprint_mib": 18833.89,
+          "free_pct": 14,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 69.98,
+          "rss_mib": 8507.67,
+          "footprint_mib": 18836.13,
+          "free_pct": 13,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 73.02,
+          "rss_mib": 8522.23,
+          "footprint_mib": 18733.03,
+          "free_pct": 14,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 76.07,
+          "rss_mib": 8545.12,
+          "footprint_mib": 18758.91,
+          "free_pct": 14,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 79.12,
+          "rss_mib": 8523.84,
+          "footprint_mib": 18793.44,
+          "free_pct": 14,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 82.17,
+          "rss_mib": 8527.17,
+          "footprint_mib": 18796.35,
+          "free_pct": 14,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 85.21,
+          "rss_mib": 8537.3,
+          "footprint_mib": 18695.57,
+          "free_pct": 14,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 88.25,
+          "rss_mib": 8559.67,
+          "footprint_mib": 18767.5,
+          "free_pct": 14,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 91.3,
+          "rss_mib": 8400.2,
+          "footprint_mib": 18800.55,
+          "free_pct": 14,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 94.33,
+          "rss_mib": 8411.09,
+          "footprint_mib": 18831.94,
+          "free_pct": 14,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 97.37,
+          "rss_mib": 8329.31,
+          "footprint_mib": 18835.22,
+          "free_pct": 15,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 100.41,
+          "rss_mib": 8312.02,
+          "footprint_mib": 18751.8,
+          "free_pct": 15,
+          "swap_mib": 9178.44
+        }
+      ],
+      "wall_s": 102.543,
+      "after": {
+        "rss_mib": 8325.73,
+        "footprint_mib": 18904.96,
+        "free_pct": 14,
+        "swap_mib": 9178.44
+      },
+      "evaluation": {
+        "evaluation": {
+          "passed": 0,
+          "total": 0,
+          "error": "required code was not delivered",
+          "delivered_code": false,
+          "official_sampler": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0,
+            "presence_penalty": 0,
+            "repetition_penalty": 1
+          },
+          "replicate": 3,
+          "suite": "S1b_official_sampling_n3"
+        }
+      }
+    },
+    {
+      "label": "mtp_r1_on_explanation_zh",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "off"
+        },
+        "max_tokens": 900,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "body_sha256": "27a74791565193a6928ca44080b381da2d3a5be3951bb57c89c3410f10d4db2a",
+      "answer": "# asyncio 事件循环、Task 取消传播、shield 与结构化并发的关系\n\n## 事件循环：一切异步调度的心脏\n\nasyncio 事件循环是一个运行在主线程中的调度器，它维护一个就绪队列，不断取出可执行的协程步骤（step）并驱动它们前进。每个协程通过 `await` 将控制权交还事件循环，事件循环则根据 I/O 多路复用（如 epoll/kqueue）的结果决定何时恢复执行。事件循环本身不关心\"任务\"的业务语义——它只负责在正确的时机把控制权还给对应的协程。理解这一点至关重要：取消、shield、结构化并发都建立在事件循环的调度机制之上，但它们各自解决的问题层次不同。\n\n## Task 取消传播：级联中断的默认行为\n\n当一个 `Task` 被显式调用 `cancel()`，事件循环会在该 Task 下一次被调度时向其内部协程抛出 `CancelledError`。如果协程内部又 `await` 了子协程或子 Task，`CancelledError` 会沿着 `await` 链自然向上传播——父 Task 被取消时，它正在 `await` 的子 Task 并不会自动被取消，但父协程会立即收到异常并退出。真正的级联取消发生在结构化并发场景中：当使用 `asyncio.TaskGroup`（Python 3.11+）时，组内任何一个 Task 失败或组本身被取消，TaskGroup 会主动取消所有兄弟 Task，等待它们全部结束后再向外抛出异常。这种\"一损俱损\"的语义正是结构化并发的核心设计目标——确保不会留下孤儿协程。\n\n## asyncio.shield：在取消风暴中保护关键操作\n\n`asyncio.shield()` 接受一个 awaitable，返回一个新的 Future。当外层 Task 被取消时，shield 内部的协程不会被取消，但外层 `await shield(...)` 的调用者会收到 `CancelledError`。这意味着 shield 保护的是\"内部操作继续执行完毕\"，而非\"调用者不受取消影响\"。shield 的典型用途是保护清理逻辑或关键写入——即使上层超时或被取消，底层操作仍能完成。但 shield 与结构化并发之间存在张力：TaskGroup 取消所有子 Task 时，如果某个子 Task 内部使用了 shield，shield 保护的那段代码会继续运行，但 TaskGroup 不会等待它完成——TaskGroup 只等待子 Task 本身结束，而 shield 包装的协程已经脱离了 Task 的生命周期管理。\n\n## 短小示例\n\n```python\nimport asyncio\n\nasync def critical_write():\n    await asyncio.sleep(2)  # 模拟耗时写入\n    print(\"写入完成\")\n\nasync def main():\n    async with asyncio.TaskGroup() as tg:\n        t1 = tg.create_task(asyncio.shield(critical_write()))\n        t2 = tg.create_task(asyncio.sleep(0.5))\n        await t2  # t2 先完成，但 main 不会因此退出\n\n    # TaskGroup 退出时两个 Task 都已完成，shield 内的写入也已结束\n    print(\"全部完成\")\n\nasyncio.run(main())\n```\n\n在这个例子中，TaskGroup 会等待 t1 和 t2 都完成。如果外部取消 main，TaskGroup 会取消 t1 和 t2，但 t1 内部的 `critical_write` 因为 shield 保护会继续运行——然而 `asyncio.run` 退出时事件循环关闭，这个\"继续运行\"实际上会被截断。\n\n## 三个容易误判的边界情况\n\n**第一，shield 不保证执行完毕。** 开发者常以为 shield 能确保内部协程跑完，但如果事件循环本身停止（如 `asyncio.run` 返回），shield 保护的协程会被静默丢弃。shield 只在事件循环仍然存活时才有意义。\n\n**第二，TaskGroup 中 shield 保护的 Task 被取消后，shield 内部协程成为孤儿。** TaskGroup 取消子 Task 时，shield 让内部协程\"活下来\"，但没有任何机制追踪它。这个孤儿协程可能持有资源锁或文件句柄，造成资源泄漏。\n\n**第三，嵌套 shield 的取消语义并非简单叠加。** 如果",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 77,
+        "completion_tokens": 900,
+        "total_tokens": 977,
+        "input_tokens": 77,
+        "output_tokens": 900,
+        "prompt_tokens_details": {
+          "cached_tokens": 72
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "time_to_first_token": 0.14,
+        "time_to_first_visible_token": 0.14,
+        "total_time": 22.78,
+        "prompt_eval_duration": 0.14,
+        "generation_duration": 22.63,
+        "prompt_tokens_per_second": 35.08,
+        "generation_tokens_per_second": 39.76
+      },
+      "status": 200,
+      "ttft_client_s": 0.156,
+      "answer_s": 0.156,
+      "before": {
+        "rss_mib": 8051.36,
+        "footprint_mib": 18143.22,
+        "free_pct": 16,
+        "swap_mib": 9178.44
+      },
+      "pressure_samples": [
+        {
+          "t": 3.0,
+          "rss_mib": 8116.09,
+          "footprint_mib": 18747.19,
+          "free_pct": 15,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 6.05,
+          "rss_mib": 8174.12,
+          "footprint_mib": 18751.35,
+          "free_pct": 15,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 9.1,
+          "rss_mib": 8124.56,
+          "footprint_mib": 18646.19,
+          "free_pct": 15,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 12.15,
+          "rss_mib": 8205.33,
+          "footprint_mib": 18689.46,
+          "free_pct": 15,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 15.2,
+          "rss_mib": 8273.81,
+          "footprint_mib": 18770.91,
+          "free_pct": 15,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 18.25,
+          "rss_mib": 8319.67,
+          "footprint_mib": 18790.0,
+          "free_pct": 15,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 21.3,
+          "rss_mib": 8381.72,
+          "footprint_mib": 18798.02,
+          "free_pct": 15,
+          "swap_mib": 9178.44
+        }
+      ],
+      "wall_s": 22.787,
+      "after": {
+        "rss_mib": 8402.89,
+        "footprint_mib": 18698.36,
+        "free_pct": 15,
+        "swap_mib": 9178.44
+      },
+      "evaluation": {
+        "mtp_log": {
+          "chat_completion_seen": true,
+          "activated": true,
+          "activation_count": 2,
+          "uids": [
+            13,
+            13
+          ],
+          "primed_tokens": [
+            5,
+            596
+          ],
+          "summaries": [
+            {
+              "uid": 13,
+              "tokens": 463,
+              "cycles": 296,
+              "tok_per_cycle": 1.56,
+              "accepted": 165,
+              "attempted": 253,
+              "accept_percent": 65.2
+            },
+            {
+              "uid": 13,
+              "tokens": 309,
+              "cycles": 176,
+              "tok_per_cycle": 1.76,
+              "accepted": 131,
+              "attempted": 180,
+              "accept_percent": 72.8
+            }
+          ]
+        },
+        "suite": "S2_mtp_abba_freeform8k"
+      }
+    },
+    {
+      "label": "mtp_r1_on_python_generation",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "off"
+        },
+        "max_tokens": 900,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "body_sha256": "c4c8aa7997a4fee9641dec2e84ca0a2a97eabc27ca77e33c28c16a4cd68d90af",
+      "answer": "```python\n\"\"\"AsyncTTLCache: async cache with request coalescing, TTL, and robust cancellation semantics.\"\"\"\n\nfrom __future__ import annotations\n\nimport asyncio\nimport time\nfrom typing import Any, Callable, Coroutine, Dict, Optional, Tuple\n\n\nclass AsyncTTLCache:\n    \"\"\"\n    Async TTL cache where concurrent loads for the same key are merged into one.\n\n    - Waiters cancelling does NOT cancel the shared load task.\n    - Successful values are cached with a TTL based on monotonic clock.\n    - Exceptions and task cancellation are NOT cached.\n    - Old task callbacks cannot delete newer tasks for the same key.\n    \"\"\"\n\n    def __init__(self, ttl: float) -> None:\n        self._ttl: float = ttl\n        self._cache: Dict[str, Tuple[float, Any]] = {}\n        self._inflight: Dict[str, asyncio.Task[Any]] = {}\n\n    async def get(\n        self,\n        key: str,\n        loader: Callable[[], Coroutine[Any, Any, Any]],\n    ) -> Any:\n        \"\"\"\n        Return cached value if not expired, otherwise load via *loader*.\n\n        Concurrent calls with the same key share a single loader invocation.\n        \"\"\"\n        # --- Check cache ---\n        now = time.monotonic()\n        if key in self._cache:\n            expires_at, value = self._cache[key]\n            if now < expires_at:\n                return value\n            else:\n                del self._cache[key]\n\n        # --- Check inflight (request coalescing) ---\n        if key in self._inflight:\n            task = self._inflight[key]\n            try:\n                return await asyncio.shield(task)\n            except asyncio.CancelledError:\n                # This waiter was cancelled, but the shared task continues.\n                raise\n\n        # --- Start new load ---\n        task = asyncio.ensure_future(loader())\n        self._inflight[key] = task\n\n        try:\n            result = await task\n        except asyncio.CancelledError:\n            # The loader task itself was cancelled — do NOT cache.\n            raise\n        except Exception:\n            # Loader raised — do NOT cache.\n            raise\n        else:\n            # Success — cache the value.\n            self._cache[key] = (time.monotonic() + self._ttl, result)\n            return result\n        finally:\n            # Remove inflight entry only if it's still THIS task (old-task guard).\n            if self._inflight.get(key) is task:\n                del self._inflight[key]\n\n    def invalidate(self, key: str) -> None:\n        \"\"\"Remove cached value for *key* (if present).\"\"\"\n        self._cache.pop(key, None)\n\n    def clear(self) -> None:\n        \"\"\"Remove all cached values.\"\"\"\n        self._cache.clear()\n\n\n# ---------------------------------------------------------------------------\n# Self-test main (no third-party dependencies)\n# ---------------------------------------------------------------------------\n\nasync def _main() -> None:\n    passed = 0\n    failed = 0\n\n    def check(condition: bool, label: str) -> None:\n        nonlocal passed, failed\n        if condition:\n            passed += 1\n            print(f\"  ✓ {label}\")\n        else:\n            failed += 1\n            print(f\"  ✗ {label}\")\n\n    # ------------------------------------------------------------------\n    # 1. Basic caching with TTL\n    # ------------------------------------------------------------------\n    print(\"Test 1: Basic caching and TTL expiry\")\n    cache = AsyncTTLCache(ttl=0.3)\n    call_count: int = 0\n\n    async def loader() -> int:\n        nonlocal call_count\n        call_count += 1\n        return call_count\n\n    v1 = await cache.get(\"k\", loader)\n    v2 = await cache.get(\"k\", loader)\n    check(v1 == 1 and v2 == 1 and call_count == 1, \"Second call served from cache\")\n\n    await asyncio.sleep(0.35)\n    v3 = await cache.get(\"k\", loader)\n    check(v3 == 2 and call",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 114,
+        "completion_tokens": 900,
+        "total_tokens": 1014,
+        "input_tokens": 114,
+        "output_tokens": 900,
+        "prompt_tokens_details": {
+          "cached_tokens": 109
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "time_to_first_token": 0.16,
+        "time_to_first_visible_token": 0.16,
+        "total_time": 20.88,
+        "prompt_eval_duration": 0.16,
+        "generation_duration": 20.72,
+        "prompt_tokens_per_second": 31.39,
+        "generation_tokens_per_second": 43.44
+      },
+      "status": 200,
+      "ttft_client_s": 0.17,
+      "answer_s": 0.17,
+      "before": {
+        "rss_mib": 8402.89,
+        "footprint_mib": 18698.36,
+        "free_pct": 15,
+        "swap_mib": 9178.44
+      },
+      "pressure_samples": [
+        {
+          "t": 3.0,
+          "rss_mib": 8458.47,
+          "footprint_mib": 18746.93,
+          "free_pct": 15,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 6.04,
+          "rss_mib": 8491.16,
+          "footprint_mib": 18760.46,
+          "free_pct": 15,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 9.08,
+          "rss_mib": 8528.62,
+          "footprint_mib": 18761.69,
+          "free_pct": 15,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 12.13,
+          "rss_mib": 8495.64,
+          "footprint_mib": 18725.03,
+          "free_pct": 15,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 15.16,
+          "rss_mib": 8553.72,
+          "footprint_mib": 18733.1,
+          "free_pct": 15,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 18.2,
+          "rss_mib": 8606.53,
+          "footprint_mib": 18775.64,
+          "free_pct": 15,
+          "swap_mib": 9178.44
+        }
+      ],
+      "wall_s": 20.886,
+      "after": {
+        "rss_mib": 8628.67,
+        "footprint_mib": 18804.38,
+        "free_pct": 14,
+        "swap_mib": 9178.44
+      },
+      "evaluation": {
+        "mtp_log": {
+          "chat_completion_seen": true,
+          "activated": true,
+          "activation_count": 1,
+          "uids": [
+            14
+          ],
+          "primed_tokens": [
+            5
+          ],
+          "summaries": [
+            {
+              "uid": 14,
+              "tokens": 900,
+              "cycles": 467,
+              "tok_per_cycle": 1.93,
+              "accepted": 431,
+              "attempted": 500,
+              "accept_percent": 86.2
+            }
+          ]
+        },
+        "suite": "S2_mtp_abba_freeform8k"
+      }
+    },
+    {
+      "label": "mtp_r1_on_context_8k",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "off"
+        },
+        "max_tokens": 900,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "body_sha256": "5838aeb18d7a86bf9416a49f76e40c42b9db2c133e7e12e09c6c6711d6c86740",
+      "answer": "{\"HEAD\":\"H8000-9D887DC9\",\"MIDDLE\":\"M8000-87201C39\",\"TAIL\":\"T8000-DD484D72\"}\n\n1. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n2. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n3. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n4. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n5. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n6. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n7. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n8. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n9. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n10. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n11. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n12. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 8143,
+        "completion_tokens": 581,
+        "total_tokens": 8724,
+        "input_tokens": 8143,
+        "output_tokens": 581,
+        "prompt_tokens_details": {
+          "cached_tokens": 6144
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "time_to_first_token": 8.48,
+        "time_to_first_visible_token": 8.49,
+        "total_time": 20.52,
+        "prompt_eval_duration": 8.48,
+        "generation_duration": 12.03,
+        "prompt_tokens_per_second": 235.63,
+        "generation_tokens_per_second": 48.29
+      },
+      "status": 200,
+      "ttft_client_s": 8.504,
+      "answer_s": 8.504,
+      "before": {
+        "rss_mib": 8620.42,
+        "footprint_mib": 18804.49,
+        "free_pct": 14,
+        "swap_mib": 9178.44
+      },
+      "pressure_samples": [
+        {
+          "t": 3.01,
+          "rss_mib": 8627.52,
+          "footprint_mib": 19806.11,
+          "free_pct": 13,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 6.06,
+          "rss_mib": 8594.23,
+          "footprint_mib": 19815.94,
+          "free_pct": 13,
+          "swap_mib": 9178.44
+        },
+        {
+          "t": 9.11,
+          "rss_mib": 8342.66,
+          "footprint_mib": 18828.21,
+          "free_pct": 14,
+          "swap_mib": 9231.5
+        },
+        {
+          "t": 12.15,
+          "rss_mib": 8336.38,
+          "footprint_mib": 18824.96,
+          "free_pct": 14,
+          "swap_mib": 9231.5
+        },
+        {
+          "t": 15.2,
+          "rss_mib": 8341.23,
+          "footprint_mib": 18845.82,
+          "free_pct": 14,
+          "swap_mib": 9231.5
+        },
+        {
+          "t": 18.24,
+          "rss_mib": 8346.75,
+          "footprint_mib": 18857.35,
+          "free_pct": 14,
+          "swap_mib": 9231.5
+        }
+      ],
+      "wall_s": 20.533,
+      "after": {
+        "rss_mib": 8406.23,
+        "footprint_mib": 19059.93,
+        "free_pct": 13,
+        "swap_mib": 9231.5
+      },
+      "evaluation": {
+        "mtp_log": {
+          "chat_completion_seen": true,
+          "activated": true,
+          "activation_count": 1,
+          "uids": [
+            15
+          ],
+          "primed_tokens": [
+            1999
+          ],
+          "summaries": [
+            {
+              "uid": 15,
+              "tokens": 582,
+              "cycles": 156,
+              "tok_per_cycle": 3.73,
+              "accepted": 112,
+              "attempted": 122,
+              "accept_percent": 91.8
+            }
+          ]
+        },
+        "suite": "S2_mtp_abba_freeform8k"
+      }
+    },
+    {
+      "label": "mtp_r1_on_context_8k_freeform",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "off"
+        },
+        "max_tokens": 900,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "body_sha256": "dadcd6779f85b4c381a6d45c75f6c4570633d1cfd80dbaba9ed69c742babe6c7",
+      "answer": "```json\n{\"HEAD\": \"H8000-9D887DC9\", \"MIDDLE\": \"M8000-87201C39\", \"TAIL\": \"T8000-DD484D72\"}\n```\n\n---\n\n## 工程审查报告\n\n### 一、网关超时与重试模式\n\n本记录涵盖十四组拓扑（Topology 0–144），网关截止时间从 40 ms 递增至 112 ms，重试预算在 1 至 5 之间交替分配。值得注意的是，截止时间与重试预算之间并非单调递增关系——例如 Topology 84 的截止时间为 41 ms 却配置了 5 次重试，而 Topology 60 截止时间高达 100 ms 却仅有 1 次重试。这种配置暗示设计者试图在\"短窗口高重试\"与\"长窗口低重试\"之间探索平衡点，但缺乏明确的退避策略说明。Python 代码中 `store.read` 的 timeout 参数始终比网关截止时间多出约 1–3 ms（如 40 ms 对应 0.041 s，52 ms 对应 0.053 s），这一微小余量可能是为了容忍网络传输抖动，但余量过小可能导致网关已超时而 worker 仍在等待响应的竞态条件。每条拓扑均强调\"Queue age must be checked before raising concurrency\"，说明吞吐量指标可能掩盖尾延迟问题，建议引入 P99 延迟作为并发调整的触发条件而非仅依赖平均吞吐。\n\n### 二、缓存驱逐与压缩风险\n\n缓存命名空间的水位线从 168 MiB 到 472 MiB 不等，驱逐策略统一采用\"access time then sequence\"。这种两级排序在热数据与冷数据交替访问的场景下可能导致频繁抖动——当大量 restored-prefix 块与 newly-computed 块交错时，仅靠访问时间无法有效区分真正有价值的缓存条目。压缩实验的保留率跨度极大，从 71%（Topology 144）到 98%（Topology 86），低保留率意味着大量索引记录被丢弃，后续查询可能触发昂贵的重建操作。压缩起始段号（segment 2–19）分布不均，若多个拓扑同时对相邻段执行压缩，IO 争用可能引发级联延迟。建议对压缩操作施加全局互斥锁或令牌桶限流，并将保留率低于 75% 的批次标记为\"高风险压缩\"，触发后验证完整性校验和。\n\n### 三、SQL/Rust/Python 防御性检查\n\nSQL 查询统一使用 `HAVING count(*) > N` 过滤低活跃租户，阈值从 18 到 57 不等，与批次大小存在正相关趋势。这种过滤可防止稀疏租户数据导致的全表扫描膨胀，但缺少对 `sequence_no` 上界的约束——若事件日志持续增长，无界范围查询将逐步退化。Rust 代码中 `items.get(index).copied()` 在异或变换前执行边界检查，返回 `Option<u32>` 而非直接 panic，这是典型的防御式编程范式，确保越界访问不会导致未定义行为。Python 代码在 `value is None` 时主动抛出 `LookupError`，避免后续切片操作作用于空值。协议记录在目标分配前拒绝超出 4105–4237 字节的偏移量，形成\"先验证后分配\"的安全模式。三种语言的防御策略共同构成了从数据读取到内存分配的全链路保护。\n\n### 四、可靠性改进建议\n\n**第一，引入自适应超时机制。** 当前所有拓扑使用固定截止时间，建议基于滑动窗口统计动态调整超时阈值，使系统在负载波动时自动收紧或放宽等待窗口，减少因固定阈值导致的误杀或超时堆积。\n\n**第二，建立压缩-缓存联动反馈环。** 压缩保留率骤降时应自动提升对应命名空间的水位线，为即将被驱逐的热数据提供缓冲空间，避免压缩完成后缓存命中率断崖式下降。\n\n**第三，在 SQL 层增加分区裁剪与上界约束。** 对 `event",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 8152,
+        "completion_tokens": 900,
+        "total_tokens": 9052,
+        "input_tokens": 8152,
+        "output_tokens": 900,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "time_to_first_token": 27.99,
+        "time_to_first_visible_token": 27.99,
+        "total_time": 52.85,
+        "prompt_eval_duration": 27.99,
+        "generation_duration": 24.87,
+        "prompt_tokens_per_second": 291.3,
+        "generation_tokens_per_second": 36.19
+      },
+      "status": 200,
+      "ttft_client_s": 28.016,
+      "answer_s": 28.016,
+      "before": {
+        "rss_mib": 8395.12,
+        "footprint_mib": 19059.8,
+        "free_pct": 13,
+        "swap_mib": 9231.5
+      },
+      "pressure_samples": [
+        {
+          "t": 3.0,
+          "rss_mib": 8644.95,
+          "footprint_mib": 19516.68,
+          "free_pct": 14,
+          "swap_mib": 9231.5
+        },
+        {
+          "t": 6.05,
+          "rss_mib": 8604.42,
+          "footprint_mib": 19686.41,
+          "free_pct": 13,
+          "swap_mib": 9231.5
+        },
+        {
+          "t": 9.1,
+          "rss_mib": 8465.69,
+          "footprint_mib": 19890.07,
+          "free_pct": 12,
+          "swap_mib": 9274.88
+        },
+        {
+          "t": 12.15,
+          "rss_mib": 8461.84,
+          "footprint_mib": 19891.44,
+          "free_pct": 12,
+          "swap_mib": 9274.88
+        },
+        {
+          "t": 15.2,
+          "rss_mib": 8401.62,
+          "footprint_mib": 19902.33,
+          "free_pct": 12,
+          "swap_mib": 9287.81
+        },
+        {
+          "t": 18.26,
+          "rss_mib": 8396.42,
+          "footprint_mib": 19901.47,
+          "free_pct": 12,
+          "swap_mib": 9287.81
+        },
+        {
+          "t": 21.3,
+          "rss_mib": 8391.53,
+          "footprint_mib": 19845.96,
+          "free_pct": 11,
+          "swap_mib": 9287.81
+        },
+        {
+          "t": 24.37,
+          "rss_mib": 8379.23,
+          "footprint_mib": 19889.69,
+          "free_pct": 12,
+          "swap_mib": 9287.81
+        },
+        {
+          "t": 27.41,
+          "rss_mib": 8379.34,
+          "footprint_mib": 19888.78,
+          "free_pct": 13,
+          "swap_mib": 9287.81
+        },
+        {
+          "t": 30.45,
+          "rss_mib": 8404.55,
+          "footprint_mib": 18912.11,
+          "free_pct": 13,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 33.5,
+          "rss_mib": 8463.08,
+          "footprint_mib": 18917.94,
+          "free_pct": 13,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 36.54,
+          "rss_mib": 8523.23,
+          "footprint_mib": 18966.22,
+          "free_pct": 13,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 39.58,
+          "rss_mib": 8588.38,
+          "footprint_mib": 18974.83,
+          "free_pct": 13,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 42.62,
+          "rss_mib": 8602.2,
+          "footprint_mib": 18676.6,
+          "free_pct": 15,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 45.67,
+          "rss_mib": 8660.91,
+          "footprint_mib": 18896.25,
+          "free_pct": 14,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 48.72,
+          "rss_mib": 8725.91,
+          "footprint_mib": 18909.28,
+          "free_pct": 15,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 51.76,
+          "rss_mib": 8780.55,
+          "footprint_mib": 18917.03,
+          "free_pct": 15,
+          "swap_mib": 9320.5
+        }
+      ],
+      "wall_s": 52.875,
+      "after": {
+        "rss_mib": 8891.14,
+        "footprint_mib": 19156.02,
+        "free_pct": 13,
+        "swap_mib": 9320.5
+      },
+      "evaluation": {
+        "mtp_log": {
+          "chat_completion_seen": true,
+          "activated": true,
+          "activation_count": 2,
+          "uids": [
+            16,
+            16
+          ],
+          "primed_tokens": [
+            8152,
+            8712
+          ],
+          "summaries": [
+            {
+              "uid": 16,
+              "tokens": 432,
+              "cycles": 252,
+              "tok_per_cycle": 1.71,
+              "accepted": 177,
+              "attempted": 238,
+              "accept_percent": 74.4
+            },
+            {
+              "uid": 16,
+              "tokens": 292,
+              "cycles": 191,
+              "tok_per_cycle": 1.53,
+              "accepted": 99,
+              "attempted": 158,
+              "accept_percent": 62.7
+            }
+          ]
+        },
+        "suite": "S2_mtp_abba_freeform8k",
+        "niah": {
+          "fact_hits": {
+            "HEAD": true,
+            "MIDDLE": true,
+            "TAIL": true
+          },
+          "niah_hits": 3,
+          "niah_total": 3,
+          "niah_score": 1.0,
+          "exact_json": true
+        }
+      }
+    },
+    {
+      "label": "mtp_r1_off_explanation_zh",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "off"
+        },
+        "max_tokens": 900,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "body_sha256": "27a74791565193a6928ca44080b381da2d3a5be3951bb57c89c3410f10d4db2a",
+      "answer": "# asyncio 事件循环、Task 取消传播、shield 与结构化并发的关系\n\n## 事件循环：一切异步调度的心脏\n\nasyncio 事件循环是一个无限运行的调度器，它维护一个就绪队列，将 I/O 多路复用（如 epoll、kqueue）返回的可读/可写事件与协程的恢复执行绑定在一起。每次 `await` 挂起时，协程将控制权交还事件循环；当等待的资源就绪，循环把协程重新放入就绪队列。理解这一点至关重要：取消信号本质上也是通过事件循环投递的——`Task.cancel()` 并非立即中断协程，而是在循环的下一轮调度中向目标 Task 注入 `CancelledError`。\n\n## Task 取消传播：自上而下的级联\n\n当父 Task 被取消时，事件循环会向其内部所有尚未完成的子 Task 传播 `CancelledError`。这种传播是递归的：子 Task 再取消自己的子 Task，形成级联。Python 3.11 引入的 `asyncio.TaskGroup` 将这种传播结构化——只要组内任一任务失败或被取消，`TaskGroup` 会自动取消其余所有任务，并在 `async` with 块退出时等待它们全部结束。这就是\"结构化并发\"的核心承诺：不存在孤儿任务，所有子任务的生命周期严格受限于父作用域。\n\n## asyncio.shield：在传播链中设置屏障\n\n`asyncio.shield(aw)` 创建一个内部 Task 包裹 `aw`，使得外部 Task 被取消时，内部 Task 不会收到 `CancelledError`。shield 充当取消传播链上的屏障：外层取消信号到达 shield 时，shield 自身抛出 `CancelledError`，但被保护的协程继续在事件循环中运行直至完成。然而 shield 只保护\"不被取消\"，不保护\"不被遗忘\"——如果无人 await 内部 Task 的结果，它就成了事实上的孤儿。\n\n## 短小示例\n\n```python\nimport asyncio\n\nasync def worker():\n    await asyncio.sleep(10)\n    return \"done\"\n\nasync def main():\n    async with asyncio.TaskGroup() as tg:\n        t1 = tg.create_task(worker())\n        t2 = tg.create_task(asyncio.sleep(1))\n        # t2 先完成，t1 仍在运行\n        # 若 main 被取消，TaskGroup 会取消 t1 和 t2\n        # 若用 shield 包裹 t1，则 t1 不受取消影响\n        # t1 = tg.create_task(asyncio.shield(worker()))\n\n    print(t1.result())\n\nasyncio.run(main())\n```\n\n## 三个容易误判的边界情况\n\n**第一，shield 内部 Task 的异常无人消费。** 当外层被取消后，shield 内的 Task 继续运行，但如果它最终抛出异常且没有任何代码 await 其结果，Python 会打印 \"Task exception was never retrieved\" 警告。在 `TaskGroup` 中使用 shield 时，组退出后组已关闭，shield 内的 Task 不在组的管辖范围内，异常可能永远无人处理。\n\n**第二，取消传播的时序并非瞬时。** `Task.cancel()` 只是设置标志位，真正的 `CancelledError` 在事件循环下一次调度该 Task 时才抛出。如果协程内部有 `except CancelledError` 的捕获逻辑并执行清理（如 `await` 关闭连接），这个清理过程本身可能再次被取消——形成\"取消风暴\"。结构化并发中 `TaskGroup` 会等待所有子任务退出，但如果子任务的清理逻辑本身又派生了新任务，这些新任务不在组的结构中，逃逸出结构化边界。\n\n**第三，shield 不隔离超时取消。** 当 `asyncio.wait_for(shield(coro), timeout)` 超时时，`wait_for` 取消的是 shield 外层 Task，shield 本身抛出 `CancelledError`，但内部协程继续运行。开发者常误以为超时后内部协程也被终止，实际上它仍在事件循环中消耗资源。若需要真正终止，必须手动持有内部 Task 的引用并显式调用 `cancel()`。",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 77,
+        "completion_tokens": 881,
+        "total_tokens": 958,
+        "input_tokens": 77,
+        "output_tokens": 881,
+        "prompt_tokens_details": {
+          "cached_tokens": 72
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "time_to_first_token": 0.27,
+        "time_to_first_visible_token": 0.27,
+        "total_time": 22.68,
+        "prompt_eval_duration": 0.27,
+        "generation_duration": 22.42,
+        "prompt_tokens_per_second": 18.67,
+        "generation_tokens_per_second": 39.3
+      },
+      "status": 200,
+      "ttft_client_s": 0.273,
+      "answer_s": 0.273,
+      "before": {
+        "rss_mib": 8163.08,
+        "footprint_mib": 17354.87,
+        "free_pct": 22,
+        "swap_mib": 9320.5
+      },
+      "pressure_samples": [
+        {
+          "t": 3.0,
+          "rss_mib": 7826.75,
+          "footprint_mib": 17833.14,
+          "free_pct": 17,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 6.04,
+          "rss_mib": 7914.03,
+          "footprint_mib": 17839.44,
+          "free_pct": 17,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 9.09,
+          "rss_mib": 7991.44,
+          "footprint_mib": 17840.55,
+          "free_pct": 17,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 12.13,
+          "rss_mib": 8064.77,
+          "footprint_mib": 17840.57,
+          "free_pct": 17,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 15.17,
+          "rss_mib": 8125.12,
+          "footprint_mib": 17840.08,
+          "free_pct": 18,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 18.21,
+          "rss_mib": 8196.8,
+          "footprint_mib": 17840.11,
+          "free_pct": 18,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 21.26,
+          "rss_mib": 8261.48,
+          "footprint_mib": 17840.11,
+          "free_pct": 18,
+          "swap_mib": 9320.5
+        }
+      ],
+      "wall_s": 22.688,
+      "after": {
+        "rss_mib": 8290.64,
+        "footprint_mib": 17840.08,
+        "free_pct": 18,
+        "swap_mib": 9320.5
+      },
+      "evaluation": {
+        "mtp_log": {
+          "chat_completion_seen": true,
+          "activated": false,
+          "activation_count": 0,
+          "uids": [],
+          "primed_tokens": [],
+          "summaries": []
+        },
+        "suite": "S2_mtp_abba_freeform8k"
+      }
+    },
+    {
+      "label": "mtp_r1_off_python_generation",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "off"
+        },
+        "max_tokens": 900,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "body_sha256": "c4c8aa7997a4fee9641dec2e84ca0a2a97eabc27ca77e33c28c16a4cd68d90af",
+      "answer": "```python\n\"\"\"AsyncTTLCache: async cache with request coalescing, TTL, and robust cancellation semantics.\"\"\"\n\nfrom __future__ import annotations\n\nimport asyncio\nimport time\nfrom typing import Any, Callable, Coroutine, Dict, Optional, Tuple\n\n\nclass AsyncTTLCache:\n    \"\"\"\n    Async TTL cache where concurrent loads for the same key are merged into one.\n\n    - Waiters cancelling does NOT cancel the shared load task.\n    - Successful values are cached with a TTL based on monotonic clock.\n    - Exceptions and task cancellation are NOT cached.\n    - Old task callbacks cannot delete newer tasks for the same key.\n    \"\"\"\n\n    def __init__(self, ttl: float) -> None:\n        self._ttl: float = ttl\n        self._cache: Dict[str, Tuple[float, Any]] = {}\n        self._inflight: Dict[str, asyncio.Task[Any]] = {}\n\n    async def get(\n        self,\n        key: str,\n        loader: Callable[[], Coroutine[Any, Any, Any]],\n    ) -> Any:\n        \"\"\"\n        Return cached value if not expired, otherwise load via *loader*.\n\n        Concurrent calls with the same key share a single loader invocation.\n        \"\"\"\n        # --- Check cache ---\n        now: float = time.monotonic()\n        if key in self._cache:\n            expires_at, value = self._cache[key]\n            if now < expires_at:\n                return value\n            else:\n                del self._cache[key]\n\n        # --- Check in-flight ---\n        if key in self._inflight:\n            task = self._inflight[key]\n            try:\n                return await asyncio.shield(task)\n            except asyncio.CancelledError:\n                # This waiter was cancelled, but the shared task continues.\n                raise\n            except Exception:\n                raise\n\n        # --- Start new load ---\n        task: asyncio.Task[Any] = asyncio.ensure_future(loader())\n        self._inflight[key] = task\n\n        try:\n            result: Any = await task\n        except asyncio.CancelledError:\n            # The loader task itself was cancelled — do NOT cache.\n            raise\n        except Exception:\n            # Loader raised — do NOT cache.\n            raise\n        else:\n            # Success — cache the value.\n            self._cache[key] = (time.monotonic() + self._ttl, result)\n            return result\n        finally:\n            # Only remove if this task is still the current one for the key.\n            if self._inflight.get(key) is task:\n                del self._inflight[key]\n\n    def invalidate(self, key: str) -> None:\n        \"\"\"Remove a single key from the cache.\"\"\"\n        self._cache.pop(key, None)\n\n    def clear(self) -> None:\n        \"\"\"Remove all entries from the cache.\"\"\"\n        self._cache.clear()\n\n\n# ---------------------------------------------------------------------------\n# Self-test main (no third-party dependencies)\n# ---------------------------------------------------------------------------\n\nasync def _test_concurrent_coalescing() -> None:\n    \"\"\"Multiple concurrent get() calls for the same key trigger only one load.\"\"\"\n    cache: AsyncTTLCache = AsyncTTLCache(ttl=10.0)\n    load_count: int = 0\n\n    async def loader() -> str:\n        nonlocal load_count\n        load_count += 1\n        await asyncio.sleep(0.05)\n        return \"value\"\n\n    results = await asyncio.gather(\n        cache.get(\"k\", loader),\n        cache.get(\"k\", loader),\n        cache.get(\"k\", loader),\n    )\n    assert load_count == 1, f\"Expected 1 load, got {load_count}\"\n    assert all(r == \"value\" for r in results)\n    print(\"  [PASS] concurrent coalescing\")\n\n\nasync def _test_waiter_cancel_does_not_cancel_shared() -> None:\n    \"\"\"Cancelling one waiter does not cancel the shared load for others.\"\"\"\n    cache: AsyncTTLCache = AsyncTTLCache(ttl=10.0)\n    load_done: bool = False\n\n   ",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 114,
+        "completion_tokens": 900,
+        "total_tokens": 1014,
+        "input_tokens": 114,
+        "output_tokens": 900,
+        "prompt_tokens_details": {
+          "cached_tokens": 109
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "time_to_first_token": 0.17,
+        "time_to_first_visible_token": 0.17,
+        "total_time": 22.96,
+        "prompt_eval_duration": 0.17,
+        "generation_duration": 22.79,
+        "prompt_tokens_per_second": 29.2,
+        "generation_tokens_per_second": 39.5
+      },
+      "status": 200,
+      "ttft_client_s": 0.184,
+      "answer_s": 0.184,
+      "before": {
+        "rss_mib": 8290.64,
+        "footprint_mib": 17840.08,
+        "free_pct": 18,
+        "swap_mib": 9320.5
+      },
+      "pressure_samples": [
+        {
+          "t": 3.0,
+          "rss_mib": 8392.98,
+          "footprint_mib": 17833.02,
+          "free_pct": 18,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 6.05,
+          "rss_mib": 8431.17,
+          "footprint_mib": 17832.41,
+          "free_pct": 18,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 9.1,
+          "rss_mib": 8484.59,
+          "footprint_mib": 17837.24,
+          "free_pct": 19,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 12.14,
+          "rss_mib": 8534.48,
+          "footprint_mib": 17839.66,
+          "free_pct": 19,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 15.18,
+          "rss_mib": 8576.45,
+          "footprint_mib": 17841.67,
+          "free_pct": 19,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 18.22,
+          "rss_mib": 8625.23,
+          "footprint_mib": 17839.6,
+          "free_pct": 19,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 21.25,
+          "rss_mib": 8675.02,
+          "footprint_mib": 17839.58,
+          "free_pct": 19,
+          "swap_mib": 9320.5
+        }
+      ],
+      "wall_s": 22.969,
+      "after": {
+        "rss_mib": 8694.05,
+        "footprint_mib": 17839.6,
+        "free_pct": 19,
+        "swap_mib": 9320.5
+      },
+      "evaluation": {
+        "mtp_log": {
+          "chat_completion_seen": true,
+          "activated": false,
+          "activation_count": 0,
+          "uids": [],
+          "primed_tokens": [],
+          "summaries": []
+        },
+        "suite": "S2_mtp_abba_freeform8k"
+      }
+    },
+    {
+      "label": "mtp_r1_off_context_8k",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "off"
+        },
+        "max_tokens": 900,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "body_sha256": "5838aeb18d7a86bf9416a49f76e40c42b9db2c133e7e12e09c6c6711d6c86740",
+      "answer": "{\"HEAD\":\"H8000-9D887DC9\",\"MIDDLE\":\"M8000-87201C39\",\"TAIL\":\"T8000-DD484D72\"}\n\n1. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n2. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n3. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n4. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n5. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n6. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n7. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n8. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n9. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n10. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n11. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n12. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 8143,
+        "completion_tokens": 581,
+        "total_tokens": 8724,
+        "input_tokens": 8143,
+        "output_tokens": 581,
+        "prompt_tokens_details": {
+          "cached_tokens": 6144
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "time_to_first_token": 7.44,
+        "time_to_first_visible_token": 7.44,
+        "total_time": 23.35,
+        "prompt_eval_duration": 7.44,
+        "generation_duration": 15.91,
+        "prompt_tokens_per_second": 268.59,
+        "generation_tokens_per_second": 36.52
+      },
+      "status": 200,
+      "ttft_client_s": 7.46,
+      "answer_s": 7.46,
+      "before": {
+        "rss_mib": 8693.97,
+        "footprint_mib": 17839.61,
+        "free_pct": 19,
+        "swap_mib": 9320.5
+      },
+      "pressure_samples": [
+        {
+          "t": 3.01,
+          "rss_mib": 9044.73,
+          "footprint_mib": 19054.22,
+          "free_pct": 16,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 6.06,
+          "rss_mib": 9059.97,
+          "footprint_mib": 19064.05,
+          "free_pct": 16,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 9.11,
+          "rss_mib": 9129.91,
+          "footprint_mib": 17913.61,
+          "free_pct": 17,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 12.15,
+          "rss_mib": 9135.3,
+          "footprint_mib": 17913.72,
+          "free_pct": 17,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 15.2,
+          "rss_mib": 9083.52,
+          "footprint_mib": 17887.47,
+          "free_pct": 18,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 18.24,
+          "rss_mib": 9086.73,
+          "footprint_mib": 17895.85,
+          "free_pct": 18,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 21.28,
+          "rss_mib": 9089.64,
+          "footprint_mib": 17902.19,
+          "free_pct": 18,
+          "swap_mib": 9320.5
+        }
+      ],
+      "wall_s": 23.369,
+      "after": {
+        "rss_mib": 9135.17,
+        "footprint_mib": 18110.03,
+        "free_pct": 18,
+        "swap_mib": 9320.5
+      },
+      "evaluation": {
+        "mtp_log": {
+          "chat_completion_seen": true,
+          "activated": false,
+          "activation_count": 0,
+          "uids": [],
+          "primed_tokens": [],
+          "summaries": []
+        },
+        "suite": "S2_mtp_abba_freeform8k"
+      }
+    },
+    {
+      "label": "mtp_r1_off_context_8k_freeform",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "off"
+        },
+        "max_tokens": 900,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "body_sha256": "dadcd6779f85b4c381a6d45c75f6c4570633d1cfd80dbaba9ed69c742babe6c7",
+      "answer": "```json\n{\"HEAD\": \"H8000-9D887DC9\", \"MIDDLE\": \"M8000-87201C39\", \"TAIL\": \"T8000-DD484D72\"}\n```\n\n---\n\n## 工程审查：网关超时与重试、缓存压缩、防御性校验及可靠性建议\n\n### 一、网关超时与重试模式\n\n本记录涵盖十四组拓扑（Topology 0–144），每组网关的 deadline 从 40 ms 递增至 112 ms，retry budget 在 1–5 之间交替。这种递增式 deadline 设计意图明确：让不同拓扑承担不同延迟预算，从而在压测中暴露尾延迟差异。然而，retry budget 的分配缺乏一致性逻辑——Topology 0 和 Topology 60 均只有 1 次重试，而 Topology 84 和 Topology 144 却允许 5 次。当 deadline 仅 41 ms 时给予 5 次重试（Topology 84），最坏情况下累计等待可达 205 ms，远超单次 deadline 的语义约束。建议将 retry budget 与 deadline 绑定为联合约束：总重试耗时不得超过 deadline 的 1.5 倍，否则重试机制本身会成为尾延迟的放大器。\n\nPython 代码中 `store.read` 的 timeout 参数始终比网关 deadline 多出约 1 ms（如 deadline 40 ms 对应 timeout 0.041 s），这一微小余量看似合理，但在网络抖动场景下，1 ms 的缓冲几乎无法覆盖 TCP 重传或 DNS 解析延迟。更稳健的做法是将 timeout 设为 deadline 的 80%–90%，为网关侧的排队和序列化留出显式空间。\n\n### 二、缓存驱逐与压缩风险\n\n缓存命名空间的水位线从 168 MiB 到 472 MiB 不等，驱逐策略统一采用\"先按访问时间、再按序列号\"的双键排序。这种策略在热数据密集场景下表现良好，但存在一个结构性隐患：当 restored 前缀的数据块被频繁访问时，它们会持续占据 LRU 头部，挤压 newly computed 块的生存空间。记录中 compaction 保留率从 71% 到 98% 波动剧烈，保留率低于 75% 的段（如 segment 8 仅保留 71%）意味着大量索引记录被丢弃，后续查询可能触发全量扫描。\n\n建议在驱逐策略中引入三级隔离的独立配额：hot 区占 50%、restored 区占 30%、newly computed 区占 20%，防止单一类别的数据膨胀挤占其他类别。同时，compaction 保留率低于 80% 时应触发告警并自动降级为增量压缩，避免一次性丢弃过多索引。\n\n### 三、SQL、Rust、Python 防御性校验\n\n三组代码片段展现了跨语言的防御性编程意识。Python 侧在 `store.read` 返回 `None` 时立即抛出 `LookupError`，避免了后续切片操作对空值的隐式传播。Rust 侧的 `window` 函数使用 `items.get(index)` 替代直接索引，将越界检查前置到变换操作之前，返回 `Option<u32>` 而非 panic，这是符合 Rust 安全惯例的正确做法。SQL 侧的 `HAVING count(*) > N` 过滤条件配合 `GROUP BY tenant_id`，在多租户场景下能有效抑制低活跃租户的噪声数据。\n\n但 SQL 查询存在一个值得注意的问题：`sequence_no >= N` 的范围过滤没有上界约束。随着数据持续增长，扫描范围会单调递增，查询耗时将不可控地膨胀。建议为每条查询增加 `sequence_no < N + window_size` 的上界，将扫描范围锁定在固定窗口内。\n\n### 四、三项具体可靠性建议\n\n**第一，引入自适应重试退避。** 当前 retry budget 为静态配置，建议改为指数退避加抖动（jitter），首次重试间隔",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 8152,
+        "completion_tokens": 900,
+        "total_tokens": 9052,
+        "input_tokens": 8152,
+        "output_tokens": 900,
+        "prompt_tokens_details": {
+          "cached_tokens": 6144
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "time_to_first_token": 7.17,
+        "time_to_first_visible_token": 7.18,
+        "total_time": 32.13,
+        "prompt_eval_duration": 7.17,
+        "generation_duration": 24.95,
+        "prompt_tokens_per_second": 279.9,
+        "generation_tokens_per_second": 36.07
+      },
+      "status": 200,
+      "ttft_client_s": 7.199,
+      "answer_s": 7.199,
+      "before": {
+        "rss_mib": 9135.34,
+        "footprint_mib": 18109.89,
+        "free_pct": 17,
+        "swap_mib": 9320.5
+      },
+      "pressure_samples": [
+        {
+          "t": 3.0,
+          "rss_mib": 8688.3,
+          "footprint_mib": 18989.97,
+          "free_pct": 16,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 6.05,
+          "rss_mib": 8630.09,
+          "footprint_mib": 19001.14,
+          "free_pct": 16,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 9.09,
+          "rss_mib": 8708.44,
+          "footprint_mib": 17913.89,
+          "free_pct": 17,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 12.14,
+          "rss_mib": 8769.39,
+          "footprint_mib": 17920.16,
+          "free_pct": 17,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 15.18,
+          "rss_mib": 8799.88,
+          "footprint_mib": 17887.8,
+          "free_pct": 18,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 18.21,
+          "rss_mib": 8855.5,
+          "footprint_mib": 17894.14,
+          "free_pct": 18,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 21.25,
+          "rss_mib": 8913.67,
+          "footprint_mib": 17900.53,
+          "free_pct": 18,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 24.28,
+          "rss_mib": 8962.03,
+          "footprint_mib": 17906.88,
+          "free_pct": 18,
+          "swap_mib": 9320.5
+        },
+        {
+          "t": 27.32,
+          "rss_mib": 8980.52,
+          "footprint_mib": 17888.02,
+          "free_pct": 18,
+          "swap_mib": 9312.5
+        },
+        {
+          "t": 30.37,
+          "rss_mib": 9038.95,
+          "footprint_mib": 17898.21,
+          "free_pct": 18,
+          "swap_mib": 9312.5
+        }
+      ],
+      "wall_s": 32.148,
+      "after": {
+        "rss_mib": 9116.2,
+        "footprint_mib": 18106.3,
+        "free_pct": 17,
+        "swap_mib": 9312.5
+      },
+      "evaluation": {
+        "mtp_log": {
+          "chat_completion_seen": true,
+          "activated": false,
+          "activation_count": 0,
+          "uids": [],
+          "primed_tokens": [],
+          "summaries": []
+        },
+        "suite": "S2_mtp_abba_freeform8k",
+        "niah": {
+          "fact_hits": {
+            "HEAD": true,
+            "MIDDLE": true,
+            "TAIL": true
+          },
+          "niah_hits": 3,
+          "niah_total": 3,
+          "niah_score": 1.0,
+          "exact_json": true
+        }
+      }
+    },
+    {
+      "label": "mtp_r2_off_explanation_zh",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "off"
+        },
+        "max_tokens": 900,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "body_sha256": "27a74791565193a6928ca44080b381da2d3a5be3951bb57c89c3410f10d4db2a",
+      "answer": "# asyncio 事件循环、Task 取消传播、shield 与结构化并发的关系\n\n## 事件循环：一切异步调度的心脏\n\nasyncio 事件循环是一个无限运行的调度器，它维护一个就绪队列，将 I/O 多路复用（如 epoll、kqueue）返回的可读/可写事件与协程的恢复执行绑定在一起。每次 `await` 挂起时，协程将控制权交还事件循环；当等待的资源就绪，循环把协程重新放入就绪队列。理解这一点至关重要：取消信号本质上也是通过事件循环投递的——`Task.cancel()` 并非立即中断协程，而是在循环的下一轮调度中向目标 Task 注入 `CancelledError`。\n\n## Task 取消传播：自上而下的级联\n\n当父 Task 被取消时，事件循环会向其内部所有尚未完成的子 Task 传播 `CancelledError`。这种传播是递归的：子 Task 再取消自己的子 Task，形成级联。Python 3.11 引入的 `asyncio.TaskGroup` 将这种传播结构化——只要组内任一任务失败或被取消，`TaskGroup` 会自动取消其余所有任务，并在 `async` with 块退出时等待它们全部结束。这就是\"结构化并发\"的核心承诺：不存在孤儿任务，所有子任务的生命周期严格受限于父作用域。\n\n## asyncio.shield：在传播链中设置屏障\n\n`asyncio.shield(aw)` 创建一个内部 Task 包裹 `aw`，使得外部 Task 被取消时，内部 Task 不会收到 `CancelledError`。shield 充当取消传播链上的屏障：外层取消信号到达 shield 时，shield 自身抛出 `CancelledError`，但被保护的协程继续在事件循环中运行直至完成。然而 shield 只保护\"不被取消\"，不保护\"不被遗忘\"——如果无人 await 内部 Task 的结果，它就成了事实上的孤儿。\n\n## 短小示例\n\n```python\nimport asyncio\n\nasync def worker():\n    await asyncio.sleep(10)\n    return \"done\"\n\nasync def main():\n    async with asyncio.TaskGroup() as tg:\n        t1 = tg.create_task(worker())\n        t2 = tg.create_task(asyncio.sleep(1))\n        # t2 先完成，t1 仍在运行\n        # 若 main 被取消，TaskGroup 会取消 t1 和 t2\n        # 若用 shield 包裹 t1，则 t1 不受取消影响\n        # t1 = tg.create_task(asyncio.shield(worker()))\n\n    print(t1.result())\n\nasyncio.run(main())\n```\n\n## 三个容易误判的边界情况\n\n**第一，shield 内部 Task 的异常无人消费。** 当外层被取消后，shield 内的 Task 继续运行，但如果它最终抛出异常且没有任何代码 await 其结果，Python 会打印 \"Task exception was never retrieved\" 警告。在 `TaskGroup` 中使用 shield 时，组退出后组已关闭，shield 内的 Task 不在组的管辖范围内，异常可能永远无人处理。\n\n**第二，取消传播的时序并非瞬时。** `Task.cancel()` 只是设置标志位，真正的 `CancelledError` 在事件循环下一次调度该 Task 时才抛出。如果协程内部有 `except CancelledError` 的捕获逻辑并执行清理（如 `await` 关闭连接），这个清理过程本身可能再次被取消——形成\"取消风暴\"。结构化并发中 `TaskGroup` 会等待所有子任务退出，但如果子任务的清理逻辑本身又派生了新任务，这些新任务不在组的结构中，逃逸出结构化边界。\n\n**第三，shield 不隔离超时取消。** 当 `asyncio.wait_for(shield(coro), timeout)` 超时时，`wait_for` 取消的是 shield 外层 Task，shield 本身抛出 `CancelledError`，但内部协程继续运行。开发者常误以为超时后内部协程也被终止，实际上它仍在事件循环中消耗资源。若需要真正终止，必须手动持有内部 Task 的引用并显式调用 `cancel()`。",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 77,
+        "completion_tokens": 881,
+        "total_tokens": 958,
+        "input_tokens": 77,
+        "output_tokens": 881,
+        "prompt_tokens_details": {
+          "cached_tokens": 72
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "time_to_first_token": 0.21,
+        "time_to_first_visible_token": 0.21,
+        "total_time": 22.75,
+        "prompt_eval_duration": 0.21,
+        "generation_duration": 22.53,
+        "prompt_tokens_per_second": 23.4,
+        "generation_tokens_per_second": 39.1
+      },
+      "status": 200,
+      "ttft_client_s": 0.227,
+      "answer_s": 0.227,
+      "before": {
+        "rss_mib": 9106.33,
+        "footprint_mib": 18106.24,
+        "free_pct": 17,
+        "swap_mib": 9312.5
+      },
+      "pressure_samples": [
+        {
+          "t": 3.01,
+          "rss_mib": 9114.83,
+          "footprint_mib": 17839.25,
+          "free_pct": 18,
+          "swap_mib": 9312.5
+        },
+        {
+          "t": 6.05,
+          "rss_mib": 9184.62,
+          "footprint_mib": 17844.42,
+          "free_pct": 18,
+          "swap_mib": 9312.5
+        },
+        {
+          "t": 9.09,
+          "rss_mib": 9101.44,
+          "footprint_mib": 17854.42,
+          "free_pct": 19,
+          "swap_mib": 9312.5
+        },
+        {
+          "t": 12.14,
+          "rss_mib": 9145.03,
+          "footprint_mib": 17853.69,
+          "free_pct": 19,
+          "swap_mib": 9312.5
+        },
+        {
+          "t": 15.17,
+          "rss_mib": 9193.64,
+          "footprint_mib": 17853.58,
+          "free_pct": 19,
+          "swap_mib": 9312.5
+        },
+        {
+          "t": 18.22,
+          "rss_mib": 9198.19,
+          "footprint_mib": 17853.61,
+          "free_pct": 19,
+          "swap_mib": 9312.5
+        },
+        {
+          "t": 21.25,
+          "rss_mib": 9249.86,
+          "footprint_mib": 17853.99,
+          "free_pct": 20,
+          "swap_mib": 9312.5
+        }
+      ],
+      "wall_s": 22.76,
+      "after": {
+        "rss_mib": 9245.41,
+        "footprint_mib": 17838.55,
+        "free_pct": 20,
+        "swap_mib": 9312.5
+      },
+      "evaluation": {
+        "mtp_log": {
+          "chat_completion_seen": true,
+          "activated": false,
+          "activation_count": 0,
+          "uids": [],
+          "primed_tokens": [],
+          "summaries": []
+        },
+        "suite": "S2_mtp_abba_freeform8k"
+      }
+    },
+    {
+      "label": "mtp_r2_off_python_generation",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "off"
+        },
+        "max_tokens": 900,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "body_sha256": "c4c8aa7997a4fee9641dec2e84ca0a2a97eabc27ca77e33c28c16a4cd68d90af",
+      "answer": "```python\n\"\"\"AsyncTTLCache: async cache with request coalescing, TTL, and robust cancellation semantics.\"\"\"\n\nfrom __future__ import annotations\n\nimport asyncio\nimport time\nfrom typing import Any, Callable, Coroutine, Dict, Optional, Tuple\n\n\nclass AsyncTTLCache:\n    \"\"\"\n    Async TTL cache where concurrent loads for the same key are merged into one.\n\n    - Waiters cancelling does NOT cancel the shared load task.\n    - Successful values are cached with a TTL based on monotonic clock.\n    - Exceptions and task cancellation are NOT cached.\n    - Old task callbacks cannot delete newer tasks for the same key.\n    \"\"\"\n\n    def __init__(self, ttl: float) -> None:\n        self._ttl: float = ttl\n        self._cache: Dict[str, Tuple[float, Any]] = {}\n        self._inflight: Dict[str, asyncio.Task[Any]] = {}\n\n    async def get(\n        self,\n        key: str,\n        loader: Callable[[], Coroutine[Any, Any, Any]],\n    ) -> Any:\n        \"\"\"\n        Return cached value if not expired, otherwise load via *loader*.\n\n        Concurrent calls with the same key share a single loader invocation.\n        \"\"\"\n        # --- Check cache ---\n        now: float = time.monotonic()\n        if key in self._cache:\n            expires_at, value = self._cache[key]\n            if now < expires_at:\n                return value\n            else:\n                del self._cache[key]\n\n        # --- Check in-flight ---\n        if key in self._inflight:\n            task = self._inflight[key]\n            try:\n                return await asyncio.shield(task)\n            except asyncio.CancelledError:\n                # This waiter was cancelled, but the shared task continues.\n                raise\n            except Exception:\n                raise\n\n        # --- Start new load ---\n        task: asyncio.Task[Any] = asyncio.ensure_future(loader())\n        self._inflight[key] = task\n\n        try:\n            result: Any = await task\n        except asyncio.CancelledError:\n            # The loader task itself was cancelled — do NOT cache.\n            raise\n        except Exception:\n            # Loader raised — do NOT cache.\n            raise\n        else:\n            # Success — cache the value.\n            self._cache[key] = (time.monotonic() + self._ttl, result)\n            return result\n        finally:\n            # Only remove if this task is still the current one for the key.\n            if self._inflight.get(key) is task:\n                del self._inflight[key]\n\n    def invalidate(self, key: str) -> None:\n        \"\"\"Remove a single key from the cache.\"\"\"\n        self._cache.pop(key, None)\n\n    def clear(self) -> None:\n        \"\"\"Remove all entries from the cache.\"\"\"\n        self._cache.clear()\n\n\n# ---------------------------------------------------------------------------\n# Self-test main (no third-party dependencies)\n# ---------------------------------------------------------------------------\n\nasync def _test_concurrent_coalescing() -> None:\n    \"\"\"Multiple concurrent get() calls for the same key trigger only one load.\"\"\"\n    cache: AsyncTTLCache = AsyncTTLCache(ttl=10.0)\n    load_count: int = 0\n\n    async def loader() -> str:\n        nonlocal load_count\n        load_count += 1\n        await asyncio.sleep(0.05)\n        return \"value\"\n\n    results = await asyncio.gather(\n        cache.get(\"k\", loader),\n        cache.get(\"k\", loader),\n        cache.get(\"k\", loader),\n    )\n    assert load_count == 1, f\"Expected 1 load, got {load_count}\"\n    assert all(r == \"value\" for r in results)\n    print(\"  [PASS] concurrent coalescing\")\n\n\nasync def _test_waiter_cancel_does_not_cancel_shared() -> None:\n    \"\"\"Cancelling one waiter does not cancel the shared load for others.\"\"\"\n    cache: AsyncTTLCache = AsyncTTLCache(ttl=10.0)\n    load_done: bool = False\n\n   ",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 114,
+        "completion_tokens": 900,
+        "total_tokens": 1014,
+        "input_tokens": 114,
+        "output_tokens": 900,
+        "prompt_tokens_details": {
+          "cached_tokens": 109
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "time_to_first_token": 0.23,
+        "time_to_first_visible_token": 0.23,
+        "total_time": 23.17,
+        "prompt_eval_duration": 0.23,
+        "generation_duration": 22.94,
+        "prompt_tokens_per_second": 21.85,
+        "generation_tokens_per_second": 39.23
+      },
+      "status": 200,
+      "ttft_client_s": 0.247,
+      "answer_s": 0.247,
+      "before": {
+        "rss_mib": 9220.45,
+        "footprint_mib": 17838.55,
+        "free_pct": 19,
+        "swap_mib": 9312.5
+      },
+      "pressure_samples": [
+        {
+          "t": 3.01,
+          "rss_mib": 9256.31,
+          "footprint_mib": 17841.0,
+          "free_pct": 19,
+          "swap_mib": 9312.5
+        },
+        {
+          "t": 6.05,
+          "rss_mib": 9199.73,
+          "footprint_mib": 17848.61,
+          "free_pct": 19,
+          "swap_mib": 9304.5
+        },
+        {
+          "t": 9.1,
+          "rss_mib": 9215.56,
+          "footprint_mib": 17848.77,
+          "free_pct": 19,
+          "swap_mib": 9304.5
+        },
+        {
+          "t": 12.13,
+          "rss_mib": 9251.86,
+          "footprint_mib": 17846.57,
+          "free_pct": 19,
+          "swap_mib": 9304.5
+        },
+        {
+          "t": 15.17,
+          "rss_mib": 9184.02,
+          "footprint_mib": 17848.41,
+          "free_pct": 19,
+          "swap_mib": 9304.5
+        },
+        {
+          "t": 18.22,
+          "rss_mib": 9217.73,
+          "footprint_mib": 17848.52,
+          "free_pct": 19,
+          "swap_mib": 9296.5
+        },
+        {
+          "t": 21.25,
+          "rss_mib": 9256.97,
+          "footprint_mib": 17848.21,
+          "free_pct": 19,
+          "swap_mib": 9296.5
+        }
+      ],
+      "wall_s": 23.191,
+      "after": {
+        "rss_mib": 9275.22,
+        "footprint_mib": 17848.64,
+        "free_pct": 19,
+        "swap_mib": 9296.5
+      },
+      "evaluation": {
+        "mtp_log": {
+          "chat_completion_seen": true,
+          "activated": false,
+          "activation_count": 0,
+          "uids": [],
+          "primed_tokens": [],
+          "summaries": []
+        },
+        "suite": "S2_mtp_abba_freeform8k"
+      }
+    },
+    {
+      "label": "mtp_r2_off_context_8k",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "off"
+        },
+        "max_tokens": 900,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "body_sha256": "5838aeb18d7a86bf9416a49f76e40c42b9db2c133e7e12e09c6c6711d6c86740",
+      "answer": "{\"HEAD\":\"H8000-9D887DC9\",\"MIDDLE\":\"M8000-87201C39\",\"TAIL\":\"T8000-DD484D72\"}\n\n1. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n2. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n3. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n4. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n5. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n6. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n7. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n8. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n9. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n10. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n11. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n12. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 8143,
+        "completion_tokens": 581,
+        "total_tokens": 8724,
+        "input_tokens": 8143,
+        "output_tokens": 581,
+        "prompt_tokens_details": {
+          "cached_tokens": 6144
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "time_to_first_token": 7.77,
+        "time_to_first_visible_token": 7.79,
+        "total_time": 23.76,
+        "prompt_eval_duration": 7.77,
+        "generation_duration": 15.98,
+        "prompt_tokens_per_second": 257.15,
+        "generation_tokens_per_second": 36.35
+      },
+      "status": 200,
+      "ttft_client_s": 7.809,
+      "answer_s": 7.809,
+      "before": {
+        "rss_mib": 9275.22,
+        "footprint_mib": 17848.64,
+        "free_pct": 19,
+        "swap_mib": 9296.5
+      },
+      "pressure_samples": [
+        {
+          "t": 3.01,
+          "rss_mib": 9071.22,
+          "footprint_mib": 18959.32,
+          "free_pct": 16,
+          "swap_mib": 9296.5
+        },
+        {
+          "t": 6.06,
+          "rss_mib": 9070.17,
+          "footprint_mib": 18971.19,
+          "free_pct": 16,
+          "swap_mib": 9296.5
+        },
+        {
+          "t": 9.11,
+          "rss_mib": 9104.42,
+          "footprint_mib": 17916.66,
+          "free_pct": 17,
+          "swap_mib": 9296.5
+        },
+        {
+          "t": 12.16,
+          "rss_mib": 8999.48,
+          "footprint_mib": 17888.13,
+          "free_pct": 17,
+          "swap_mib": 9296.5
+        },
+        {
+          "t": 15.19,
+          "rss_mib": 9002.67,
+          "footprint_mib": 17894.32,
+          "free_pct": 17,
+          "swap_mib": 9296.5
+        },
+        {
+          "t": 18.24,
+          "rss_mib": 9006.75,
+          "footprint_mib": 17900.6,
+          "free_pct": 18,
+          "swap_mib": 9296.5
+        },
+        {
+          "t": 21.28,
+          "rss_mib": 9009.52,
+          "footprint_mib": 17906.99,
+          "free_pct": 19,
+          "swap_mib": 9296.5
+        }
+      ],
+      "wall_s": 23.777,
+      "after": {
+        "rss_mib": 9056.17,
+        "footprint_mib": 18116.72,
+        "free_pct": 18,
+        "swap_mib": 9296.5
+      },
+      "evaluation": {
+        "mtp_log": {
+          "chat_completion_seen": true,
+          "activated": false,
+          "activation_count": 0,
+          "uids": [],
+          "primed_tokens": [],
+          "summaries": []
+        },
+        "suite": "S2_mtp_abba_freeform8k"
+      }
+    },
+    {
+      "label": "mtp_r2_off_context_8k_freeform",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "off"
+        },
+        "max_tokens": 900,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "body_sha256": "dadcd6779f85b4c381a6d45c75f6c4570633d1cfd80dbaba9ed69c742babe6c7",
+      "answer": "```json\n{\"HEAD\": \"H8000-9D887DC9\", \"MIDDLE\": \"M8000-87201C39\", \"TAIL\": \"T8000-DD484D72\"}\n```\n\n---\n\n## 工程审查：网关超时与重试、缓存压缩、防御性校验及可靠性建议\n\n### 一、网关超时与重试模式\n\n本记录涵盖十四组拓扑（Topology 0–144），每组网关的 deadline 从 40 ms 递增至 112 ms，retry budget 在 1–5 之间交替。这种递增式 deadline 设计意图明确：让不同拓扑承担不同延迟预算，从而在压测中暴露尾延迟差异。然而，retry budget 的分配缺乏一致性逻辑——Topology 0 和 Topology 60 均只有 1 次重试，而 Topology 84 和 Topology 144 却允许 5 次。当 deadline 仅 41 ms 时给予 5 次重试（Topology 84），最坏情况下累计等待可达 205 ms，远超单次 deadline 的语义约束。建议将 retry budget 与 deadline 绑定为联合约束：总重试耗时不得超过 deadline 的 1.5 倍，否则重试机制本身会成为尾延迟的放大器。\n\nPython 代码中 `store.read` 的 timeout 参数始终比网关 deadline 多出约 1 ms（如 deadline 40 ms 对应 timeout 0.041 s），这一微小余量看似合理，但在网络抖动场景下，1 ms 的缓冲几乎无法覆盖 TCP 重传或 DNS 解析延迟。更稳健的做法是将 timeout 设为 deadline 的 80%–90%，为网关侧的排队和序列化留出显式空间。\n\n### 二、缓存驱逐与压缩风险\n\n缓存命名空间的水位线从 168 MiB 到 472 MiB 不等，驱逐策略统一采用\"先按访问时间、再按序列号\"的双键排序。这种策略在热数据密集场景下表现良好，但存在一个结构性隐患：当 restored 前缀的数据块被频繁访问时，它们会持续占据 LRU 头部，挤压 newly computed 块的生存空间。记录中 compaction 保留率从 71% 到 98% 波动剧烈，保留率低于 75% 的段（如 segment 8 仅保留 71%）意味着大量索引记录被丢弃，后续查询可能触发全量扫描。\n\n建议在驱逐策略中引入三级隔离的独立配额：hot 区占 50%、restored 区占 30%、newly computed 区占 20%，防止单一类别的数据膨胀挤占其他类别。同时，compaction 保留率低于 80% 时应触发告警并自动降级为增量压缩，避免一次性丢弃过多索引。\n\n### 三、SQL、Rust、Python 防御性校验\n\n三组代码片段展现了跨语言的防御性编程意识。Python 侧在 `store.read` 返回 `None` 时立即抛出 `LookupError`，避免了后续切片操作对空值的隐式传播。Rust 侧的 `window` 函数使用 `items.get(index)` 替代直接索引，将越界检查前置到变换操作之前，返回 `Option<u32>` 而非 panic，这是符合 Rust 安全惯例的正确做法。SQL 侧的 `HAVING count(*) > N` 过滤条件配合 `GROUP BY tenant_id`，在多租户场景下能有效抑制低活跃租户的噪声数据。\n\n但 SQL 查询存在一个值得注意的问题：`sequence_no >= N` 的范围过滤没有上界约束。随着数据持续增长，扫描范围会单调递增，查询耗时将不可控地膨胀。建议为每条查询增加 `sequence_no < N + window_size` 的上界，将扫描范围锁定在固定窗口内。\n\n### 四、三项具体可靠性建议\n\n**第一，引入自适应重试退避。** 当前 retry budget 为静态配置，建议改为指数退避加抖动（jitter），首次重试间隔",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 8152,
+        "completion_tokens": 900,
+        "total_tokens": 9052,
+        "input_tokens": 8152,
+        "output_tokens": 900,
+        "prompt_tokens_details": {
+          "cached_tokens": 6144
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "time_to_first_token": 6.83,
+        "time_to_first_visible_token": 6.83,
+        "total_time": 31.76,
+        "prompt_eval_duration": 6.83,
+        "generation_duration": 24.93,
+        "prompt_tokens_per_second": 294.17,
+        "generation_tokens_per_second": 36.1
+      },
+      "status": 200,
+      "ttft_client_s": 6.838,
+      "answer_s": 6.838,
+      "before": {
+        "rss_mib": 9056.56,
+        "footprint_mib": 18116.58,
+        "free_pct": 18,
+        "swap_mib": 9296.5
+      },
+      "pressure_samples": [
+        {
+          "t": 3.01,
+          "rss_mib": 8655.2,
+          "footprint_mib": 19023.55,
+          "free_pct": 16,
+          "swap_mib": 9296.5
+        },
+        {
+          "t": 6.06,
+          "rss_mib": 8641.8,
+          "footprint_mib": 19033.44,
+          "free_pct": 16,
+          "swap_mib": 9296.5
+        },
+        {
+          "t": 9.1,
+          "rss_mib": 8711.8,
+          "footprint_mib": 17914.13,
+          "free_pct": 17,
+          "swap_mib": 9296.5
+        },
+        {
+          "t": 12.14,
+          "rss_mib": 8777.0,
+          "footprint_mib": 17920.41,
+          "free_pct": 17,
+          "swap_mib": 9296.5
+        },
+        {
+          "t": 15.18,
+          "rss_mib": 8827.08,
+          "footprint_mib": 17926.63,
+          "free_pct": 18,
+          "swap_mib": 9296.5
+        },
+        {
+          "t": 18.23,
+          "rss_mib": 8883.56,
+          "footprint_mib": 17926.69,
+          "free_pct": 18,
+          "swap_mib": 9296.5
+        },
+        {
+          "t": 21.27,
+          "rss_mib": 8890.28,
+          "footprint_mib": 17888.35,
+          "free_pct": 18,
+          "swap_mib": 9296.5
+        },
+        {
+          "t": 24.3,
+          "rss_mib": 8940.36,
+          "footprint_mib": 17894.74,
+          "free_pct": 18,
+          "swap_mib": 9296.5
+        },
+        {
+          "t": 27.35,
+          "rss_mib": 8998.86,
+          "footprint_mib": 17901.36,
+          "free_pct": 18,
+          "swap_mib": 9296.5
+        },
+        {
+          "t": 30.39,
+          "rss_mib": 9055.61,
+          "footprint_mib": 17908.03,
+          "free_pct": 18,
+          "swap_mib": 9296.5
+        }
+      ],
+      "wall_s": 31.769,
+      "after": {
+        "rss_mib": 9119.67,
+        "footprint_mib": 18118.35,
+        "free_pct": 17,
+        "swap_mib": 9296.5
+      },
+      "evaluation": {
+        "mtp_log": {
+          "chat_completion_seen": true,
+          "activated": false,
+          "activation_count": 0,
+          "uids": [],
+          "primed_tokens": [],
+          "summaries": []
+        },
+        "suite": "S2_mtp_abba_freeform8k",
+        "niah": {
+          "fact_hits": {
+            "HEAD": true,
+            "MIDDLE": true,
+            "TAIL": true
+          },
+          "niah_hits": 3,
+          "niah_total": 3,
+          "niah_score": 1.0,
+          "exact_json": true
+        }
+      }
+    },
+    {
+      "label": "mtp_r2_on_explanation_zh",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "off"
+        },
+        "max_tokens": 900,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "body_sha256": "27a74791565193a6928ca44080b381da2d3a5be3951bb57c89c3410f10d4db2a",
+      "answer": "# asyncio 事件循环、Task 取消传播、shield 与结构化并发的关系\n\n## 事件循环：一切异步调度的心脏\n\nasyncio 事件循环是一个运行在主线程中的调度器，它维护一个就绪队列，不断取出可执行的协程步骤（step）并驱动它们前进。每个协程通过 `await` 将控制权交还事件循环，事件循环则根据 I/O 多路复用（如 epoll/kqueue）的结果决定何时恢复执行。事件循环本身不关心\"任务\"的业务语义——它只负责在合适的时机推进协程。\n\n## Task 取消传播：从外层向内层层穿透\n\n当我们在事件循环上通过 `asyncio.create_task()` 创建一个 Task 时，该 Task 成为独立的调度单元。调用 `task.cancel()` 后，事件循环会在该 Task 下一次被调度时向其注入 `CancelledError`。如果 Task 内部正在 `await` 另一个子 Task 或 `gather`，取消信号会沿着 await 链向下传播——父 Task 被取消时，它正在等待的子 Task 也会被级联取消。这种传播是递归的：取消一个顶层 Task，整棵协程调用树都会收到 `CancelledError`，除非中间有显式的保护机制。\n\n## asyncio.shield：在传播链中设置断点\n\n`asyncio.shield(aw)` 的作用是在取消传播链中插入一个\"隔离层\"。当外层 Task 被取消时，shield 内部的协程不会被取消，它会在事件循环中继续运行直至完成。但外层 Task 仍然会收到 `CancelledError` 并立即退出。这意味着：shield 保护的是内部协程的执行完整性，而非外层调用者的等待结果。如果 shield 内的协程最终完成，其返回值将无人接收——因为外层已经终止。\n\n## 结构化并发：TaskGroup 的取消语义\n\nPython 3.11 引入的 `asyncio.TaskGroup` 实现了结构化并发模型。其核心规则是：TaskGroup 中任何一个子 Task 抛出异常（包括 `CancelledError`），TaskGroup 会立即取消所有其余子 Task，并在 `async with` 退出时等待它们全部结束。这保证了资源不会泄漏——退出 TaskGroup 时，所有子 Task 要么已完成，要么已被取消并清理完毕。\n\n## 短小示例\n\n```python\nimport asyncio\n\nasync def worker():\n    await asyncio.sleep(10)  # 长时间操作\n    return \"done\"\n\nasync def main():\n    async with asyncio.TaskGroup() as tg:\n        t1 = tg.create_task(asyncio.shield(worker()))\n        t2 = tg.create_task(asyncio.sleep(1))\n        t2.cancel()  # t2 被取消，触发 TaskGroup 取消所有子 Task\n\ntry:\n    asyncio.run(main())\nexcept* asyncio.CancelledError:\n    print(\"TaskGroup 已退出，但 shield 内的 worker 仍在事件循环中运行\")\n```\n\n这里 `t2` 被取消后 TaskGroup 取消 `t1`，但 shield 阻止了 `worker()` 被真正终止，它会在后台继续运行。\n\n## 三个容易误判的边界情况\n\n**第一，shield 并不保证结果可获取。** 开发者常以为 shield 内的协程完成后结果会被返回，但如果外层 Task 已因取消而退出，返回值实际上丢失了。shield 只保证协程\"跑完\"，不保证\"结果被消费\"。\n\n**第二，TaskGroup 中 shield 的保护范围有限。** shield 阻止的是 `CancelledError` 注入到内部协程，但 TaskGroup 退出时仍会等待所有子 Task 结束。如果 shield 内的协程耗时极长，`async with` 块的退出会被阻塞，造成看似\"挂起\"的假象。\n\n**第三，嵌套 shield 与重复取消的交互。** 如果一个 Task 被多次调用 `cancel()`，或者 shield 嵌套在多层 TaskGroup 中，取消计数的语义可能违反直觉——第一次 cancel 被 shield 拦截后，第二次 cancel 仍可能穿透 shield 到达内部协程，因为 shield 只拦截单次取消请求。",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 77,
+        "completion_tokens": 887,
+        "total_tokens": 964,
+        "input_tokens": 77,
+        "output_tokens": 887,
+        "prompt_tokens_details": {
+          "cached_tokens": 72
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "time_to_first_token": 0.33,
+        "time_to_first_visible_token": 0.33,
+        "total_time": 22.06,
+        "prompt_eval_duration": 0.33,
+        "generation_duration": 21.73,
+        "prompt_tokens_per_second": 15.1,
+        "generation_tokens_per_second": 40.82
+      },
+      "status": 200,
+      "ttft_client_s": 0.338,
+      "answer_s": 0.338,
+      "before": {
+        "rss_mib": 7926.64,
+        "footprint_mib": 17837.09,
+        "free_pct": 21,
+        "swap_mib": 9296.5
+      },
+      "pressure_samples": [
+        {
+          "t": 3.01,
+          "rss_mib": 7771.28,
+          "footprint_mib": 18462.57,
+          "free_pct": 15,
+          "swap_mib": 9296.5
+        },
+        {
+          "t": 6.05,
+          "rss_mib": 7860.78,
+          "footprint_mib": 18506.35,
+          "free_pct": 15,
+          "swap_mib": 9296.5
+        },
+        {
+          "t": 9.09,
+          "rss_mib": 7958.75,
+          "footprint_mib": 18502.19,
+          "free_pct": 15,
+          "swap_mib": 9296.5
+        },
+        {
+          "t": 12.14,
+          "rss_mib": 8062.45,
+          "footprint_mib": 18508.57,
+          "free_pct": 16,
+          "swap_mib": 9296.5
+        },
+        {
+          "t": 15.18,
+          "rss_mib": 8137.62,
+          "footprint_mib": 18412.21,
+          "free_pct": 17,
+          "swap_mib": 9296.5
+        },
+        {
+          "t": 18.23,
+          "rss_mib": 8218.17,
+          "footprint_mib": 18450.17,
+          "free_pct": 17,
+          "swap_mib": 9296.5
+        },
+        {
+          "t": 21.27,
+          "rss_mib": 8285.7,
+          "footprint_mib": 18470.71,
+          "free_pct": 17,
+          "swap_mib": 9296.5
+        }
+      ],
+      "wall_s": 22.065,
+      "after": {
+        "rss_mib": 8300.8,
+        "footprint_mib": 18491.99,
+        "free_pct": 17,
+        "swap_mib": 9296.5
+      },
+      "evaluation": {
+        "mtp_log": {
+          "chat_completion_seen": true,
+          "activated": true,
+          "activation_count": 2,
+          "uids": [
+            0,
+            0
+          ],
+          "primed_tokens": [
+            5,
+            210
+          ],
+          "summaries": [
+            {
+              "uid": 0,
+              "tokens": 77,
+              "cycles": 45,
+              "tok_per_cycle": 1.71,
+              "accepted": 30,
+              "attempted": 48,
+              "accept_percent": 62.5
+            },
+            {
+              "uid": 0,
+              "tokens": 683,
+              "cycles": 396,
+              "tok_per_cycle": 1.72,
+              "accepted": 285,
+              "attempted": 384,
+              "accept_percent": 74.2
+            }
+          ]
+        },
+        "suite": "S2_mtp_abba_freeform8k"
+      }
+    },
+    {
+      "label": "mtp_r2_on_python_generation",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "off"
+        },
+        "max_tokens": 900,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "body_sha256": "c4c8aa7997a4fee9641dec2e84ca0a2a97eabc27ca77e33c28c16a4cd68d90af",
+      "answer": "```python\n\"\"\"AsyncTTLCache: async cache with request coalescing, TTL, and robust cancellation semantics.\"\"\"\n\nfrom __future__ import annotations\n\nimport asyncio\nimport time\nfrom typing import Any, Callable, Coroutine, Dict, Optional, Tuple\n\n\nclass AsyncTTLCache:\n    \"\"\"\n    Async TTL cache where concurrent loads for the same key are merged into one.\n\n    - Waiters cancelling does NOT cancel the shared load task.\n    - Successful values are cached with a TTL based on monotonic clock.\n    - Exceptions and task cancellation are NOT cached.\n    - Old task callbacks cannot delete newer tasks for the same key.\n    \"\"\"\n\n    def __init__(self, ttl: float) -> None:\n        self._ttl: float = ttl\n        self._cache: Dict[str, Tuple[float, Any]] = {}\n        self._inflight: Dict[str, asyncio.Task[Any]] = {}\n\n    async def get(\n        self,\n        key: str,\n        loader: Callable[[], Coroutine[Any, Any, Any]],\n    ) -> Any:\n        \"\"\"\n        Return cached value if not expired, otherwise load via *loader*.\n\n        Concurrent calls with the same key share a single loader invocation.\n        \"\"\"\n        # --- Check cache (monotonic clock) ---\n        now: float = time.monotonic()\n        if key in self._cache:\n            cached_time, cached_value = self._cache[key]\n            if now - cached_time < self._ttl:\n                return cached_value\n            else:\n                del self._cache[key]\n\n        # --- Coalesce concurrent loads ---\n        if key in self._inflight:\n            # Wait for the existing task; if we cancel, the task keeps running.\n            return await asyncio.shield(self._inflight[key])\n\n        # --- Create new load task ---\n        task: asyncio.Task[Any] = asyncio.ensure_future(loader())\n        self._inflight[key] = task\n\n        try:\n            result: Any = await asyncio.shield(task)\n        except asyncio.CancelledError:\n            # The *task itself* was cancelled (not just this waiter).\n            # Do NOT cache. Re-raise so caller sees cancellation.\n            raise\n        except Exception:\n            # Loader raised an exception. Do NOT cache.\n            raise\n        else:\n            # Success: cache the value.\n            self._cache[key] = (time.monotonic(), result)\n            return result\n        finally:\n            # Remove from inflight only if this task is still the current one.\n            # This prevents old callbacks from deleting newer tasks.\n            if self._inflight.get(key) is task:\n                del self._inflight[key]\n\n    def invalidate(self, key: str) -> None:\n        \"\"\"Remove cached value for *key* (does not affect inflight loads).\"\"\"\n        self._cache.pop(key, None)\n\n    def clear(self) -> None:\n        \"\"\"Remove all cached values (does not affect inflight loads).\"\"\"\n        self._cache.clear()\n\n\n# ---------------------------------------------------------------------------\n# Self-test main (no third-party dependencies)\n# ---------------------------------------------------------------------------\n\nasync def _main() -> None:\n    passed: int = 0\n    failed: int = 0\n\n    def check(condition: bool, description: str) -> None:\n        nonlocal passed, failed\n        if condition:\n            passed += 1\n            print(f\"  ✓ {description}\")\n        else:\n            failed += 1\n            print(f\"  ✗ {description}\")\n\n    # ------------------------------------------------------------------\n    print(\"Test 1: Basic caching with TTL\")\n    cache: AsyncTTLCache = AsyncTTLCache(ttl=0.5)\n    call_count: int = 0\n\n    async def loader_basic() -> int:\n        nonlocal call_count\n        call_count += 1\n        return call_count\n\n    v1 = await cache.get(\"k\", loader_basic)\n    v2 = await cache.get(\"k\", loader_basic)\n    check(v1 == 1 and v2 == 1 and call_count == 1, \"Second call uses cached",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 114,
+        "completion_tokens": 900,
+        "total_tokens": 1014,
+        "input_tokens": 114,
+        "output_tokens": 900,
+        "prompt_tokens_details": {
+          "cached_tokens": 109
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "time_to_first_token": 0.15,
+        "time_to_first_visible_token": 0.15,
+        "total_time": 23.73,
+        "prompt_eval_duration": 0.15,
+        "generation_duration": 23.58,
+        "prompt_tokens_per_second": 33.74,
+        "generation_tokens_per_second": 38.17
+      },
+      "status": 200,
+      "ttft_client_s": 0.158,
+      "answer_s": 0.158,
+      "before": {
+        "rss_mib": 8300.27,
+        "footprint_mib": 18491.99,
+        "free_pct": 17,
+        "swap_mib": 9296.5
+      },
+      "pressure_samples": [
+        {
+          "t": 3.01,
+          "rss_mib": 8410.14,
+          "footprint_mib": 18463.6,
+          "free_pct": 17,
+          "swap_mib": 9296.5
+        },
+        {
+          "t": 6.04,
+          "rss_mib": 8462.31,
+          "footprint_mib": 18465.16,
+          "free_pct": 17,
+          "swap_mib": 9296.5
+        },
+        {
+          "t": 9.08,
+          "rss_mib": 8535.12,
+          "footprint_mib": 18475.49,
+          "free_pct": 17,
+          "swap_mib": 9296.5
+        },
+        {
+          "t": 12.12,
+          "rss_mib": 8574.78,
+          "footprint_mib": 18478.72,
+          "free_pct": 17,
+          "swap_mib": 9256.5
+        },
+        {
+          "t": 15.35,
+          "rss_mib": 7793.97,
+          "footprint_mib": 18506.75,
+          "free_pct": 13,
+          "swap_mib": 9248.5
+        },
+        {
+          "t": 18.4,
+          "rss_mib": 7764.12,
+          "footprint_mib": 18512.05,
+          "free_pct": 15,
+          "swap_mib": 9224.5
+        },
+        {
+          "t": 21.53,
+          "rss_mib": 7728.94,
+          "footprint_mib": 18518.88,
+          "free_pct": 14,
+          "swap_mib": 9208.5
+        }
+      ],
+      "wall_s": 23.739,
+      "after": {
+        "rss_mib": 7616.53,
+        "footprint_mib": 18510.08,
+        "free_pct": 13,
+        "swap_mib": 9208.5
+      },
+      "evaluation": {
+        "mtp_log": {
+          "chat_completion_seen": true,
+          "activated": true,
+          "activation_count": 1,
+          "uids": [
+            1
+          ],
+          "primed_tokens": [
+            5
+          ],
+          "summaries": [
+            {
+              "uid": 1,
+              "tokens": 900,
+              "cycles": 483,
+              "tok_per_cycle": 1.86,
+              "accepted": 414,
+              "attempted": 499,
+              "accept_percent": 83.0
+            }
+          ]
+        },
+        "suite": "S2_mtp_abba_freeform8k"
+      }
+    },
+    {
+      "label": "mtp_r2_on_context_8k",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "off"
+        },
+        "max_tokens": 900,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "body_sha256": "5838aeb18d7a86bf9416a49f76e40c42b9db2c133e7e12e09c6c6711d6c86740",
+      "answer": "{\"HEAD\":\"H8000-9D887DC9\",\"MIDDLE\":\"M8000-87201C39\",\"TAIL\":\"T8000-DD484D72\"}\n\n1. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n2. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n3. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n4. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n5. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n6. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n7. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n8. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n9. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n10. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n11. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72\n12. H8000-9D887DC9 | M8000-87201C39 | T8000-DD484D72",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 8143,
+        "completion_tokens": 581,
+        "total_tokens": 8724,
+        "input_tokens": 8143,
+        "output_tokens": 581,
+        "prompt_tokens_details": {
+          "cached_tokens": 6144
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "time_to_first_token": 10.23,
+        "time_to_first_visible_token": 10.23,
+        "total_time": 24.48,
+        "prompt_eval_duration": 10.23,
+        "generation_duration": 14.25,
+        "prompt_tokens_per_second": 195.44,
+        "generation_tokens_per_second": 40.76
+      },
+      "status": 200,
+      "ttft_client_s": 10.279,
+      "answer_s": 10.279,
+      "before": {
+        "rss_mib": 7606.22,
+        "footprint_mib": 18510.16,
+        "free_pct": 12,
+        "swap_mib": 9208.5
+      },
+      "pressure_samples": [
+        {
+          "t": 3.0,
+          "rss_mib": 8099.77,
+          "footprint_mib": 19165.39,
+          "free_pct": 13,
+          "swap_mib": 9192.5
+        },
+        {
+          "t": 6.09,
+          "rss_mib": 8084.47,
+          "footprint_mib": 19525.8,
+          "free_pct": 13,
+          "swap_mib": 9168.5
+        },
+        {
+          "t": 9.13,
+          "rss_mib": 8067.09,
+          "footprint_mib": 19535.08,
+          "free_pct": 12,
+          "swap_mib": 9168.5
+        },
+        {
+          "t": 12.17,
+          "rss_mib": 8128.66,
+          "footprint_mib": 18596.74,
+          "free_pct": 13,
+          "swap_mib": 9168.5
+        },
+        {
+          "t": 15.21,
+          "rss_mib": 7918.23,
+          "footprint_mib": 18659.64,
+          "free_pct": 12,
+          "swap_mib": 9244.94
+        },
+        {
+          "t": 18.25,
+          "rss_mib": 7853.86,
+          "footprint_mib": 18520.3,
+          "free_pct": 13,
+          "swap_mib": 9244.94
+        },
+        {
+          "t": 21.3,
+          "rss_mib": 7865.81,
+          "footprint_mib": 18534.1,
+          "free_pct": 13,
+          "swap_mib": 9244.94
+        },
+        {
+          "t": 24.34,
+          "rss_mib": 7870.36,
+          "footprint_mib": 18549.18,
+          "free_pct": 14,
+          "swap_mib": 9244.94
+        }
+      ],
+      "wall_s": 24.53,
+      "after": {
+        "rss_mib": 7931.59,
+        "footprint_mib": 18742.8,
+        "free_pct": 13,
+        "swap_mib": 9244.94
+      },
+      "evaluation": {
+        "mtp_log": {
+          "chat_completion_seen": true,
+          "activated": true,
+          "activation_count": 1,
+          "uids": [
+            2
+          ],
+          "primed_tokens": [
+            1999
+          ],
+          "summaries": [
+            {
+              "uid": 2,
+              "tokens": 582,
+              "cycles": 157,
+              "tok_per_cycle": 3.71,
+              "accepted": 112,
+              "attempted": 124,
+              "accept_percent": 90.3
+            }
+          ]
+        },
+        "suite": "S2_mtp_abba_freeform8k"
+      }
+    },
+    {
+      "label": "mtp_r2_on_context_8k_freeform",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "off"
+        },
+        "max_tokens": 900,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "body_sha256": "dadcd6779f85b4c381a6d45c75f6c4570633d1cfd80dbaba9ed69c742babe6c7",
+      "answer": "```json\n{\"HEAD\": \"H8000-9D887DC9\", \"MIDDLE\": \"M8000-87201C39\", \"TAIL\": \"T8000-DD484D72\"}\n```\n\n---\n\n## 工程审查：网关超时与重试、缓存压缩、防御性校验及可靠性建议\n\n### 一、网关超时与重试模式\n\n本记录涵盖十四组拓扑（Topology 0–144），每组网关的 deadline 从 40 ms 递增至 112 ms，retry budget 在 1 到 5 之间交替。这种阶梯式配置暴露了一个关键问题：deadline 与 retry budget 之间缺乏联动约束。以 Topology 84 为例，deadline 仅 41 ms 却配置了 5 次重试预算，最坏情况下累计等待时间可达 205 ms，远超单次 deadline 的语义承诺。相反，Topology 60 的 deadline 高达 100 ms 但 retry budget 仅为 1，意味着一次瞬时故障即导致请求失败。合理的做法是将 retry budget 与 deadline 绑定为总预算上限，例如 `total_budget = deadline × (retry_budget + 1)`，并在网关层强制执行该上限，而非让各拓扑独立配置。\n\nPython 代码中 `store.read` 的 timeout 参数始终比网关 deadline 多出约 1 ms（如 0.041 s 对应 40 ms deadline），这一微小余量看似合理，但在网络抖动场景下可能导致下游超时先于网关超时触发，产生\"幽灵重试\"——网关认为请求仍在处理中，而存储层已放弃。建议将存储层 timeout 设为 deadline 的 80%，留出明确的超时传播窗口。\n\n### 二、缓存驱逐与压缩风险\n\n缓存命名空间的水位线从 168 MiB 到 472 MiB 不等，驱逐策略统一采用\"先按访问时间、再按序列号\"的双键排序。这种策略在热数据与恢复数据混合场景下存在隐患：当大量 restored-prefix 块集中写入时，序列号较小的块可能在访问时间尚未更新的情况下被优先驱逐，导致刚恢复的数据立即丢失。记录中 compaction 保留率从 71% 到 98% 波动剧烈，低保留率（如 Topology 144 的 71%）意味着近三成索引记录在压缩中被丢弃，若这些记录恰好对应活跃查询的热区间，将引发缓存穿透风暴。\n\n建议在驱逐逻辑中引入\"恢复保护期\"机制：restored 块在写入后的固定时间窗口内（如 30 秒）不参与驱逐排序，避免恢复与驱逐的竞态条件。同时，compaction 保留率低于 80% 时应触发告警，并自动降低该 segment 的压缩优先级。\n\n### 三、SQL、Rust、Python 防御性校验\n\n三组代码片段展现了不同语言的防御策略。Python 层在 `load_page` 中对 `store.read` 返回 None 时立即抛出 `LookupError`，这是正确的 fail-fast 模式，但缺少对 timeout 异常的类型区分——网络超时与键不存在应使用不同异常类型，否则上层调用者无法区分\"可重试\"与\"不可重试\"的失败。\n\nRust 层的 `window` 函数使用 `items.get(index)` 进行边界检查后再执行异或变换，这是标准的先检查后操作模式。但所有函数中索引值（0–6）均为硬编码常量，若实际 `items` 长度不足，函数静默返回 None 而非报告错误，调用者可能忽略这一情况。建议增加日志或返回明确的错误类型。\n\nSQL 查询使用 `HAVING count(*) > N` 过滤低活跃租户，但 `sequence_no` 的起始值在各拓扑间跳跃式增长（500 到 14900），缺乏统一的时间窗口约束。若 event_log 表持续增长而无分区策略，全表扫描将成为性能瓶颈。建议按 `sequence_no` 范围做分区裁剪，并在查询中显式指定分区键。\n\n### ",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 8152,
+        "completion_tokens": 900,
+        "total_tokens": 9052,
+        "input_tokens": 8152,
+        "output_tokens": 900,
+        "prompt_tokens_details": {
+          "cached_tokens": 6144
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "time_to_first_token": 9.42,
+        "time_to_first_visible_token": 9.42,
+        "total_time": 38.06,
+        "prompt_eval_duration": 9.42,
+        "generation_duration": 28.64,
+        "prompt_tokens_per_second": 213.21,
+        "generation_tokens_per_second": 31.43
+      },
+      "status": 200,
+      "ttft_client_s": 9.45,
+      "answer_s": 9.45,
+      "before": {
+        "rss_mib": 7931.84,
+        "footprint_mib": 18742.66,
+        "free_pct": 13,
+        "swap_mib": 9244.94
+      },
+      "pressure_samples": [
+        {
+          "t": 3.0,
+          "rss_mib": 8059.41,
+          "footprint_mib": 19524.71,
+          "free_pct": 12,
+          "swap_mib": 9244.94
+        },
+        {
+          "t": 6.07,
+          "rss_mib": 8062.23,
+          "footprint_mib": 19534.18,
+          "free_pct": 13,
+          "swap_mib": 9244.94
+        },
+        {
+          "t": 9.1,
+          "rss_mib": 7997.98,
+          "footprint_mib": 19622.89,
+          "free_pct": 10,
+          "swap_mib": 9399.88
+        },
+        {
+          "t": 12.25,
+          "rss_mib": 8141.69,
+          "footprint_mib": 18629.49,
+          "free_pct": 13,
+          "swap_mib": 9405.81
+        },
+        {
+          "t": 15.29,
+          "rss_mib": 8191.81,
+          "footprint_mib": 18633.46,
+          "free_pct": 14,
+          "swap_mib": 9405.81
+        },
+        {
+          "t": 18.33,
+          "rss_mib": 8204.53,
+          "footprint_mib": 18561.39,
+          "free_pct": 14,
+          "swap_mib": 9405.81
+        },
+        {
+          "t": 21.37,
+          "rss_mib": 8262.64,
+          "footprint_mib": 18569.35,
+          "free_pct": 14,
+          "swap_mib": 9405.81
+        },
+        {
+          "t": 24.41,
+          "rss_mib": 8312.73,
+          "footprint_mib": 18578.28,
+          "free_pct": 14,
+          "swap_mib": 9405.81
+        },
+        {
+          "t": 27.44,
+          "rss_mib": 8369.7,
+          "footprint_mib": 18600.93,
+          "free_pct": 14,
+          "swap_mib": 9405.81
+        },
+        {
+          "t": 30.49,
+          "rss_mib": 8413.91,
+          "footprint_mib": 18601.83,
+          "free_pct": 13,
+          "swap_mib": 9405.81
+        },
+        {
+          "t": 33.53,
+          "rss_mib": 8376.3,
+          "footprint_mib": 18572.58,
+          "free_pct": 14,
+          "swap_mib": 9405.81
+        },
+        {
+          "t": 36.57,
+          "rss_mib": 8401.17,
+          "footprint_mib": 18585.18,
+          "free_pct": 13,
+          "swap_mib": 9405.81
+        }
+      ],
+      "wall_s": 38.083,
+      "after": {
+        "rss_mib": 8299.22,
+        "footprint_mib": 18783.64,
+        "free_pct": 12,
+        "swap_mib": 9405.81
+      },
+      "evaluation": {
+        "mtp_log": {
+          "chat_completion_seen": true,
+          "activated": true,
+          "activation_count": 4,
+          "uids": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "primed_tokens": [
+            2008,
+            2211,
+            2520,
+            2739
+          ],
+          "summaries": [
+            {
+              "uid": 3,
+              "tokens": 75,
+              "cycles": 41,
+              "tok_per_cycle": 1.83,
+              "accepted": 31,
+              "attempted": 40,
+              "accept_percent": 77.5
+            },
+            {
+              "uid": 3,
+              "tokens": 181,
+              "cycles": 123,
+              "tok_per_cycle": 1.47,
+              "accepted": 56,
+              "attempted": 93,
+              "accept_percent": 60.2
+            },
+            {
+              "uid": 3,
+              "tokens": 91,
+              "cycles": 67,
+              "tok_per_cycle": 1.36,
+              "accepted": 22,
+              "attempted": 41,
+              "accept_percent": 53.7
+            },
+            {
+              "uid": 3,
+              "tokens": 123,
+              "cycles": 71,
+              "tok_per_cycle": 1.73,
+              "accepted": 50,
+              "attempted": 79,
+              "accept_percent": 63.3
+            }
+          ]
+        },
+        "suite": "S2_mtp_abba_freeform8k",
+        "niah": {
+          "fact_hits": {
+            "HEAD": true,
+            "MIDDLE": true,
+            "TAIL": true
+          },
+          "niah_hits": 3,
+          "niah_total": 3,
+          "niah_score": 1.0,
+          "exact_json": true
+        }
+      }
+    },
+    {
+      "label": "mtp_restored_verification",
+      "endpoint": "/v1/chat/completions",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "stream": true,
+        "temperature": 0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "off"
+        },
+        "max_tokens": 64,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "body_sha256": "8d311e7dd6b45bcdc5aabf8bc89ec1ceadb6d25a10e2ddfc097badf4794080f5",
+      "answer": "MTP-RESTORED。",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 31,
+        "completion_tokens": 6,
+        "total_tokens": 37,
+        "input_tokens": 31,
+        "output_tokens": 6,
+        "prompt_tokens_details": {
+          "cached_tokens": 26
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "time_to_first_token": 0.2,
+        "time_to_first_visible_token": 0.2,
+        "total_time": 0.48,
+        "prompt_eval_duration": 0.2,
+        "generation_duration": 0.28,
+        "prompt_tokens_per_second": 24.95,
+        "generation_tokens_per_second": 21.65
+      },
+      "status": 200,
+      "ttft_client_s": 0.22,
+      "answer_s": 0.22,
+      "before": {
+        "rss_mib": 8299.66,
+        "footprint_mib": 18783.49,
+        "free_pct": 13,
+        "swap_mib": 9405.81
+      },
+      "pressure_samples": [],
+      "wall_s": 0.496,
+      "after": {
+        "rss_mib": 8103.91,
+        "footprint_mib": 18453.88,
+        "free_pct": 12,
+        "swap_mib": 9405.81
+      },
+      "evaluation": {
+        "mtp_log": {
+          "chat_completion_seen": true,
+          "activated": true,
+          "activation_count": 1,
+          "uids": [
+            4
+          ],
+          "primed_tokens": [
+            5
+          ],
+          "summaries": [
+            {
+              "uid": 4,
+              "tokens": 7,
+              "cycles": 3,
+              "tok_per_cycle": 2.33,
+              "accepted": 2,
+              "attempted": 5,
+              "accept_percent": 40.0
+            }
+          ]
+        },
+        "restoration": {
+          "setting_restored_true": true,
+          "http_status_200": true,
+          "response_finished": true,
+          "response_nonempty": true,
+          "target_reload": {
+            "method": "admin session: target unload, one-field PUT, target load",
+            "setting": true,
+            "unload_status": "unloading",
+            "requires_reload_after_pre_unload": false,
+            "load_status": "ok"
+          },
+          "verified": true
+        },
+        "suite": "S2_mtp_abba_freeform8k"
+      }
+    },
+    {
+      "label": "anthropic_auto_tool_use",
+      "endpoint": "/v1/messages",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "max_tokens": 256,
+        "stream": true,
+        "temperature": 0,
+        "thinking": {
+          "type": "disabled"
+        },
+        "tool_choice": {
+          "type": "auto"
+        }
+      },
+      "body_sha256": "e7258e6b75463ef6f250befa398dc0751d4513e7d3be84e9509f8fce42eff2cc",
+      "answer": "",
+      "finish": "tool_use",
+      "usage": {
+        "input_tokens": 274,
+        "output_tokens": 29
+      },
+      "status": 200,
+      "ttft_client_s": 2.809,
+      "answer_s": 2.809,
+      "before": {
+        "rss_mib": 8108.7,
+        "footprint_mib": 18454.07,
+        "free_pct": 13,
+        "swap_mib": 9405.81
+      },
+      "pressure_samples": [],
+      "events": [
+        {
+          "type": "ping"
+        },
+        {
+          "type": "message_start",
+          "message": {
+            "id": "msg_f52df590186b4e818dec2653",
+            "type": "message",
+            "role": "assistant",
+            "model": "Qwen4-35B-A3B-oQ3e-mtp",
+            "content": [],
+            "stop_reason": null,
+            "stop_sequence": null,
+            "usage": {
+              "input_tokens": 274,
+              "output_tokens": 0
+            }
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "tool_use",
+            "id": "call_150920c6",
+            "name": "lookup_build",
+            "input": {}
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "input_json_delta",
+            "partial_json": "{\"branch\": \"release-orchid\"}"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "tool_use",
+            "stop_sequence": null
+          },
+          "usage": {
+            "output_tokens": 29,
+            "input_tokens": 274
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ],
+      "wall_s": 2.809,
+      "after": {
+        "rss_mib": 8186.22,
+        "footprint_mib": 18513.05,
+        "free_pct": 12,
+        "swap_mib": 9405.81
+      },
+      "evaluation": {
+        "suite": "S3_anthropic_auto_and_thinking",
+        "evaluation": {
+          "tool": {
+            "id": "call_150920c6",
+            "name": "lookup_build",
+            "input": {
+              "branch": "release-orchid"
+            }
+          },
+          "event_types": [
+            "ping",
+            "message_start",
+            "content_block_start",
+            "content_block_delta",
+            "content_block_stop",
+            "message_delta",
+            "message_stop"
+          ],
+          "stop_reason": "tool_use",
+          "valid_auto_tool_use": true
+        }
+      }
+    },
+    {
+      "label": "anthropic_auto_tool_result",
+      "endpoint": "/v1/messages",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "max_tokens": 256,
+        "stream": true,
+        "temperature": 0,
+        "thinking": {
+          "type": "disabled"
+        },
+        "tool_choice": {
+          "type": "auto"
+        }
+      },
+      "body_sha256": "566db6e0ce5f7eb360df8885b215a510e3e9da54921875b193bace0f30229933",
+      "answer": "以下是 **release-orchid** 分支的最新 CI 构建状态汇报：\n\n| 项目 | 详情 |\n|------|------|\n| **构建编号** | ORC-204 |\n| **构建状态** | ✅ **通过（Passed）** |\n| **测试通过数** | 64 / 64 |\n| **通过率** | 100% |\n\n所有 64 个测试用例全部通过，构建状态良好，没有任何失败或跳过的测试。该分支目前处于健康状态。如有其他需要，请随时告知！",
+      "finish": "end_turn",
+      "usage": {
+        "input_tokens": 348,
+        "output_tokens": 124
+      },
+      "status": 200,
+      "ttft_client_s": 0.725,
+      "answer_s": 0.725,
+      "before": {
+        "rss_mib": 8190.31,
+        "footprint_mib": 18512.19,
+        "free_pct": 12,
+        "swap_mib": 9405.81
+      },
+      "pressure_samples": [
+        {
+          "t": 3.01,
+          "rss_mib": 8041.23,
+          "footprint_mib": 18489.82,
+          "free_pct": 13,
+          "swap_mib": 9405.81
+        }
+      ],
+      "events": [
+        {
+          "type": "ping"
+        },
+        {
+          "type": "message_start",
+          "message": {
+            "id": "msg_88b3049b44194a34be24cfb6",
+            "type": "message",
+            "role": "assistant",
+            "model": "Qwen4-35B-A3B-oQ3e-mtp",
+            "content": [],
+            "stop_reason": null,
+            "stop_sequence": null,
+            "usage": {
+              "input_tokens": 348,
+              "output_tokens": 0
+            }
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "text",
+            "text": ""
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "以下是"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": " **release-orchid"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "** 分支的最新 CI 构建"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "状态汇报：\n\n| "
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "项目 | 详情 |"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "\n|------|------"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "|\n| **构建"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "编号** | ORC"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "-204 |"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "\n| **构建状态**"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": " | ✅ **通过"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "（Passed）** |\n"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "| **测试通过数**"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": " | 64 / "
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "64 |\n|"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": " **通过率** |"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": " 100%"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": " |\n\n所有 "
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "64 个测试"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "用例全部通过，构建状态"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "良好，没有任何失败"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "或跳过的测试。"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "该分支目前处于"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "健康状态。如有"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "其他需要，请随时告知"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "！"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "end_turn",
+            "stop_sequence": null
+          },
+          "usage": {
+            "output_tokens": 124,
+            "input_tokens": 348
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ],
+      "wall_s": 4.176,
+      "after": {
+        "rss_mib": 8128.27,
+        "footprint_mib": 18535.33,
+        "free_pct": 13,
+        "swap_mib": 9405.81
+      },
+      "evaluation": {
+        "suite": "S3_anthropic_auto_and_thinking",
+        "evaluation": {
+          "passed": 5,
+          "total": 5,
+          "checks": {
+            "build_id": true,
+            "status": true,
+            "passed_count": true,
+            "end_turn": true,
+            "message_stop": true
+          },
+          "text": "以下是 **release-orchid** 分支的最新 CI 构建状态汇报：\n\n| 项目 | 详情 |\n|------|------|\n| **构建编号** | ORC-204 |\n| **构建状态** | ✅ **通过（Passed）** |\n| **测试通过数** | 64 / 64 |\n| **通过率** | 100% |\n\n所有 64 个测试用例全部通过，构建状态良好，没有任何失败或跳过的测试。该分支目前处于健康状态。如有其他需要，请随时告知！"
+        }
+      }
+    },
+    {
+      "label": "anthropic_thinking_stream",
+      "endpoint": "/v1/messages",
+      "parameters": {
+        "model": "Qwen4-35B-A3B-oQ3e-mtp",
+        "max_tokens": 1024,
+        "stream": true,
+        "temperature": 1.0,
+        "thinking": {
+          "type": "enabled",
+          "budget_tokens": 512
+        }
+      },
+      "body_sha256": "370133f0e62b4a1e86ca0109ff43c5f6a2e02c8781abdda019eecf0aed010dc8",
+      "answer": "23",
+      "finish": "end_turn",
+      "usage": {
+        "input_tokens": 65,
+        "output_tokens": 22
+      },
+      "status": 200,
+      "ttft_client_s": 0.725,
+      "answer_s": 1.488,
+      "before": {
+        "rss_mib": 8126.31,
+        "footprint_mib": 18529.36,
+        "free_pct": 13,
+        "swap_mib": 9405.81
+      },
+      "pressure_samples": [],
+      "events": [
+        {
+          "type": "ping"
+        },
+        {
+          "type": "message_start",
+          "message": {
+            "id": "msg_9771815cd4a3423c90168396",
+            "type": "message",
+            "role": "assistant",
+            "model": "Qwen4-35B-A3B-oQ3e-mtp",
+            "content": [],
+            "stop_reason": null,
+            "stop_sequence": null,
+            "usage": {
+              "input_tokens": 65,
+              "output_tokens": 0
+            }
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "omlx-reasoning"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "thinking_delta",
+            "thinking": "\n5"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "thinking_delta",
+            "thinking": " + (7"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "thinking_delta",
+            "thinking": "-4"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "thinking_delta",
+            "thinking": ")*6 = 5 +"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "thinking_delta",
+            "thinking": " 18 ="
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "thinking_delta",
+            "thinking": " 23"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "content_block_start",
+          "index": 1,
+          "content_block": {
+            "type": "text",
+            "text": ""
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 1,
+          "delta": {
+            "type": "text_delta",
+            "text": "2"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 1,
+          "delta": {
+            "type": "text_delta",
+            "text": "3"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 1
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "end_turn",
+            "stop_sequence": null
+          },
+          "usage": {
+            "output_tokens": 22,
+            "input_tokens": 65
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ],
+      "wall_s": 1.568,
+      "after": {
+        "rss_mib": 8097.0,
+        "footprint_mib": 18484.14,
+        "free_pct": 13,
+        "swap_mib": 9405.81
+      },
+      "evaluation": {
+        "suite": "S3_anthropic_auto_and_thinking",
+        "evaluation": {
+          "block_types": [
+            "thinking",
+            "text"
+          ],
+          "delta_types": [
+            "text_delta",
+            "thinking_delta"
+          ],
+          "thinking_chars": 26,
+          "text": "23",
+          "answer_exact_23": true,
+          "has_thinking_block": true,
+          "has_text_block": true,
+          "has_message_stop": true,
+          "stop_reason": "end_turn"
+        }
+      }
+    }
+  ]
+}
